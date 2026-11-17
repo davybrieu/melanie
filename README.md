@@ -72,7 +72,7 @@ Sans serveur SSR actif, le site reste fonctionnel (rendu côté client). Les dos
 `php artisan seo:generer` écrit `public/sitemap.xml` et `public/robots.txt`, sans charger aucune page :
 
 - `sitemap.xml` liste l'adresse de chaque page indexable déclarée dans `config/seo.php` ;
-- `robots.txt` autorise tous les robots partout et indique l'adresse du sitemap.
+- `robots.txt` autorise tous les robots partout, sauf sur `/up` (contrôle de santé de Laravel), et indique l'adresse du sitemap.
 
 Relancez-la à chaque déploiement. Toute nouvelle page publique doit être ajoutée à `config/seo.php`.
 

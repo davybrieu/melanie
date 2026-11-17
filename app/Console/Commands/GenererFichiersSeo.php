@@ -52,11 +52,12 @@ class GenererFichiersSeo extends Command
     }
 
     /**
-     * Tous les robots sont autorisés partout ; seule l'adresse du sitemap est ajoutée.
+     * Tous les robots sont autorisés partout, sauf sur /up (contrôle de santé de Laravel,
+     * bootstrap/app.php) ; l'adresse du sitemap est ajoutée.
      */
     private function robots(string $racine): string
     {
-        return "User-agent: *\nAllow: /\nDisallow:\n\nSitemap: {$racine}/sitemap.xml\n";
+        return "User-agent: *\nAllow: /\nDisallow: /up\n\nSitemap: {$racine}/sitemap.xml\n";
     }
 
     private function ecrire(string $nom, string $contenu): void

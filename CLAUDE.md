@@ -84,7 +84,7 @@ Données structurées (JSON-LD, `data/seo.js`), validées sans erreur ni avertis
 
 La commande `php artisan seo:generer` (`app/Console/Commands/GenererFichiersSeo.php`) écrit, sans charger aucune page :
 - `public/sitemap.xml` : l'adresse de chaque page indexable listée dans `config/seo.php`, rien d'autre ;
-- `public/robots.txt` : tous les robots autorisés partout (`Allow: /`, `Disallow:` vide) et l'adresse du sitemap.
+- `public/robots.txt` : tous les robots autorisés partout (`Allow: /`), sauf sur `/up`, le contrôle de santé de Laravel (`Disallow: /up`), et l'adresse du sitemap.
 
 Elle se lance à chaque déploiement ; ces deux fichiers ne sont pas versionnés. **Toute nouvelle page publique doit être ajoutée à `config/seo.php`.**
 
