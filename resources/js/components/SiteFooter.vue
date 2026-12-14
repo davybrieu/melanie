@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import { inject } from 'vue';
 import { useSite } from '../composables/useSite';
+import CarteGoogle from './CarteGoogle.vue';
 import Fleur from './Fleur.vue';
 import Icone from './Icone.vue';
 
@@ -89,6 +90,10 @@ const colonnes = [
                         </li>
                     </ul>
                 </div>
+            </div>
+
+            <div class="mt-14">
+                <CarteGoogle />
             </div>
         </div>
 

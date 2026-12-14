@@ -128,6 +128,15 @@ const moments = ['Bébé paisiblement endormi', 'Blotti dans vos bras', 'Ses min
             <div class="mt-12">
                 <Etapes :etapes="etapes" />
             </div>
+            <div class="mx-auto mt-12 max-w-3xl rounded-2xl bg-poudre-100 px-6 py-9 text-center sm:px-10">
+                <h3 class="text-2xl leading-snug text-balance">Accessoires, tenues et participation des parents et aînés</h3>
+                <p class="texte-courant mt-4">
+                    Le prêt de tenues est inclus : j’arrive avec les tenues et les accessoires de bébé, vous n’avez rien à acheter. Vous restez à ses côtés pendant toute la
+                    séance, pour des photos de bébé seul, dans vos bras ou blotti contre vous. Les grands frères et sœurs sont les bienvenus : je commence par les photos de
+                    famille et de fratrie, tant qu’ils sont bien disposés, puis ils peuvent aller jouer pendant que je photographie bébé. Pendant les photos de fratrie, un parent
+                    reste toujours à portée de main.
+                </p>
+            </div>
         </div>
     </section>
 
