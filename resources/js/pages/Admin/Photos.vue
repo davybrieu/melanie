@@ -1,7 +1,7 @@
 <script setup>
 import { Head, router, usePage } from '@inertiajs/vue3';
 import { computed, inject, nextTick, reactive, ref, watch } from 'vue';
-import { altPropose, preparerPhoto, verifierAlt } from '../../admin/photos';
+import { preparerPhoto, verifierAlt } from '../../admin/photos';
 import Champ from '../../components/Champ.vue';
 import Icone from '../../components/Icone.vue';
 import { seances as donneesSeances } from '../../data/seances';
@@ -83,7 +83,7 @@ const enDouble = computed(() => {
 const estEnDouble = (photo) => enDouble.value.has(normaliser(photo.alt));
 
 const conseilAlt =
-    'Décrivez ce que montre la photo, comme à quelqu’un qui ne la voit pas : qui, quoi, où. Google (Google Images) et les lecteurs d’écran lisent ce texte, et le nom de la photo en est tiré. Un texte différent pour chaque photo, sans liste de mots-clés ni « photo de… ».';
+    'Décrivez ce que montre la photo, comme à quelqu’un qui ne la voit pas : qui, quoi, où. Google (Google Images) et les lecteurs d’écran lisent ce texte, et le nom du fichier sur le site en est tiré, avec des tirets. Un texte différent pour chaque photo, sans liste de mots-clés ni « photo de… ».';
 const exempleAlt = 'Ex. : Future maman en robe fluide au coucher du soleil, au bord d’un lac près de Dijon';
 
 // Message après une action : celui du serveur, ou le bilan d'un envoi.
@@ -120,7 +120,8 @@ function fichiersChoisis(evenement) {
         cle: `${Date.now()}-${i}`,
         fichier,
         apercu: URL.createObjectURL(fichier),
-        alt: altPropose(fichier.name),
+        // Jamais tiré du nom du fichier : Mélanie décrit chaque photo elle-même.
+        alt: '',
         erreurs: {},
         etat: 'attente',
         progression: 0,

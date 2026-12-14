@@ -55,24 +55,6 @@ export async function preparerPhoto(fichier, tailleMax, coteMinimum) {
     return fichier;
 }
 
-/**
- * Texte alternatif proposé d'après le nom du fichier (« 03-ventre-rond-au-lac.jpg » : « Ventre rond
- * au lac »), sauf pour les noms donnés par un appareil ou une application (« IMG_1234.jpg »).
- */
-export function altPropose(nomFichier) {
-    const texte = nomSansExtension(nomFichier)
-        .replace(/[_-]+/g, ' ')
-        .replace(/^\d+\s*[.)]*\s*/, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-    if (!texte || /^(img|dsc|dscf|dji|pxl|photo|image|_?mg|p)\s*\d+/i.test(texte) || /^(whatsapp|screenshot|capture|signal|snapchat)\b/i.test(texte) || !/\p{L}{3,}/u.test(texte)) {
-        return '';
-    }
-
-    return (texte.charAt(0).toUpperCase() + texte.slice(1)).slice(0, 125);
-}
-
 /** Message d'erreur du texte alternatif, ou null s'il convient (mêmes règles que PhotoRequest). */
 export function verifierAlt(alt) {
     const texte = alt.trim().replace(/\s+/g, ' ');

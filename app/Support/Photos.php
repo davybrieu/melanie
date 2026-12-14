@@ -277,11 +277,9 @@ class Photos
      */
     public function nom(string $alt, string $dossier): string
     {
+        // Le nom du fichier reprend tout le texte alternatif, avec des tirets
+        // (« Future maman au bord du lac » : future-maman-au-bord-du-lac).
         $nom = Str::slug($alt);
-
-        if (strlen($nom) > 60) {
-            $nom = Str::beforeLast(substr($nom, 0, 61), '-');
-        }
 
         return $nom !== '' ? $nom : "photo-{$dossier}";
     }
