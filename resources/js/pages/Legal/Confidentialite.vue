@@ -73,9 +73,8 @@ const route = inject('route');
 
         <h2>Carte Google Maps</h2>
         <p>
-            Le pied de page propose une carte Google Maps, fournie par Google Ireland Limited. Elle ne se charge que si vous cliquez sur « Afficher la carte » : Google reçoit
-            alors des informations techniques (adresse IP, navigateur, page consultée) et peut déposer des cookies sur votre appareil. Ce clic vaut consentement (article 6.1.a
-            du RGPD) ; sans lui, aucune donnée n’est transmise à Google. Pour en savoir plus, consultez les
+            Le pied de page affiche une carte Google Maps, fournie par Google Ireland Limited, pour situer mon adresse. Elle se charge quand vous approchez du bas de la
+            page : Google reçoit alors des informations techniques (adresse IP, navigateur, page consultée) et peut déposer des cookies sur votre appareil. Pour en savoir plus, consultez les
             <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">règles de confidentialité de Google</a>.
         </p>
 
@@ -127,7 +126,7 @@ const route = inject('route');
         <h2>Cookies</h2>
         <p>
             Ce site dépose uniquement des cookies techniques indispensables (maintien de la session, sécurité du site et du formulaire, y compris le cookie de sécurité de
-            Cloudflare et ceux d’hCaptcha sur la page de contact). Ils sont exemptés de consentement. Seule la carte Google Maps, si vous choisissez de l’afficher, permet à Google d’en déposer. La mesure d’audience n’en dépose aucun, aucun cookie publicitaire n’est utilisé, et les
+            Cloudflare et ceux d’hCaptcha sur la page de contact). Ils sont exemptés de consentement. Seule la carte Google Maps du pied de page permet à Google d’en déposer. La mesure d’audience n’en dépose aucun, aucun cookie publicitaire n’est utilisé, et les
             polices d’écriture sont hébergées sur le site lui-même.
         </p>
 
