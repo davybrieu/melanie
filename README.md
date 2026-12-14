@@ -91,7 +91,7 @@ L'accueil affiche la note de la fiche Google et les avis choisis dans l'espace d
    - roue dentée : cochez « Use your own OAuth credentials », collez l'ID client et le code secret, et laissez « Access type » sur « Offline » ;
    - étape 1 : saisissez la portée `https://www.googleapis.com/auth/business.manage` (champ « Input your own scopes »), cliquez sur « Authorize APIs » et connectez-vous avec le compte de la fiche ; à l'avertissement « Google n'a pas validé cette application », continuez ;
    - étape 2 : cliquez sur « Exchange authorization code for tokens » et copiez le « Refresh token ».
-7. **Forge** : dans Environment, renseignez `GOOGLE_PLACE_ID`, `GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET` et `GOOGLE_BUSINESS_REFRESH_TOKEN`, activez « Laravel Scheduler » (onglet Overview du site), redéployez, puis lancez une fois `php artisan avis:actualiser` (onglet Commands).
+7. **Forge** : dans Environment, renseignez `GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET` et `GOOGLE_BUSINESS_REFRESH_TOKEN`, activez « Laravel Scheduler » (onglet Overview du site), redéployez, puis lancez une fois `php artisan avis:actualiser` (onglet Commands).
 
 Le jeton d'actualisation n'a pas de date d'expiration : utilisé chaque jour, il reste valable. Il faut en créer un nouveau (étape 6) seulement si Google le révoque : accès retiré depuis le compte Google, écran de consentement repassé en test, ou plus de 100 jetons créés pour le même ID client (les plus anciens sont annulés). La commande échoue alors (`invalid_grant`) : l'erreur est consignée dans le journal de Laravel (`storage/logs`), sans e-mail, et la date de dernière mise à jour de la page Avis Google de l'espace de gestion n'avance plus. Une panne passagère de Google (erreur 503 par exemple) est retentée, et la mise à jour du lendemain prend le relais. Tant que la mise à jour échoue, la note et les avis déjà enregistrés restent affichés, et la commande réessaie chaque matin. Les règles des Business Profile APIs limitent pourtant ce stockage à 30 jours, sous peine de désactivation du projet API : Mélanie a choisi de garder les avis au-delà.
 
@@ -135,7 +135,7 @@ Les autres images du site (logos, décors) sont aussi en WebP. Pour en ajouter u
 | E-mail du site (pages légales, demandes du formulaire) | `.env` (`MAIL_FROM_ADDRESS`) |
 | Téléphone | `.env` (`SITE_TELEPHONE`) et `config/site.php` |
 | Anti-spam du formulaire (hCaptcha) | `.env` (`HCAPTCHA_SITE_KEY`, `HCAPTCHA_SECRET`) |
-| Fiche Google (Place ID) | `.env` (`GOOGLE_PLACE_ID`) et `config/site.php` |
+| Fiche Google (Place ID) | `config/site.php` |
 | Avis Google (Business Profile API) | `.env` (`GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET`, `GOOGLE_BUSINESS_REFRESH_TOKEN`) |
 | Avis affichés sur l'accueil | espace de gestion, page « Avis Google » (`/admin/avis`) |
 | Accès à l'espace de gestion (`/admin`) | `.env` (`ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE`) |

@@ -30,8 +30,8 @@ return [
     'instagram' => 'mb_photographiiie',
 
     // Fiche Google (Google Business Profile), désignée par son identifiant de lieu
-    // (Place ID). Comme le téléphone, GOOGLE_PLACE_ID le remplace depuis le .env.
-    'google_place_id' => env('GOOGLE_PLACE_ID') ?: 'ChIJT5cm6jVu_0IRPk-l6R7IuVQ',
+    // (Place ID). Défini ici seulement, jamais dans le .env.
+    'google_place_id' => 'ChIJT5cm6jVu_0IRPk-l6R7IuVQ',
 
     /*
     |--------------------------------------------------------------------------

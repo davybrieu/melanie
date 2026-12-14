@@ -92,7 +92,7 @@ class FicheGoogle
             }
         }
 
-        throw new RuntimeException("Aucune fiche du compte Google n’a le Place ID {$placeId} (GOOGLE_PLACE_ID).");
+        throw new RuntimeException("Aucune fiche du compte Google n’a le Place ID {$placeId} (config/site.php).");
     }
 
     /**
