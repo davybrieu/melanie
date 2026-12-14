@@ -10,8 +10,9 @@ const route = inject('route');
 const page = usePage();
 
 const menuOuvert = ref(false);
-// Les fleurs du menu ne sont ajoutées qu'à sa première ouverture : présentes plus tôt (menu
-// seulement transparent), elles lanceraient le chargement des images avant celles de la page.
+// Les fleurs et les liens du menu mobile ne sont ajoutés qu'à sa première ouverture : présentes
+// plus tôt (menu seulement transparent), les fleurs lanceraient le chargement des images avant
+// celles de la page, et les liens doubleraient ceux du menu du haut dans le HTML.
 const menuDejaOuvert = ref(false);
 const defile = ref(false);
 
@@ -120,7 +121,9 @@ onBeforeUnmount(() => {
             </button>
         </div>
 
-        <nav aria-label="Navigation mobile" class="relative flex flex-1 flex-col items-center justify-center gap-10 px-6 pb-16" @click="fermerSiLien">
+        <!-- Liens ajoutés à la première ouverture seulement : le HTML de la page (SSR) ne contient
+             qu'un menu, celui du haut, sans liens répétés. -->
+        <nav v-if="menuDejaOuvert" aria-label="Navigation mobile" class="relative flex flex-1 flex-col items-center justify-center gap-10 px-6 pb-16" @click="fermerSiLien">
             <Link :href="route('accueil')" class="block" aria-label="Mélanie Photographie, accueil">
                 <img src="/images/marque/monogramme-mp.webp" width="240" height="126" alt="Mélanie Photographie" class="h-12 w-auto" />
             </Link>

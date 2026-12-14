@@ -19,23 +19,23 @@ defineProps({
 const route = inject('route');
 const site = useSite();
 
-const description = `Offrez une séance photo grossesse, nouveau-né ou famille à Dijon avec un bon cadeau valable ${conditions.validiteBonCadeau}. Un souvenir pour la vie, dès ${euros(seances.famille.prix)}.`;
+const description = `Offrez une carte cadeau séance photo à Dijon avec Mélanie Photographie : cadeau de naissance, baby shower ou fête des mères. Valable ${conditions.validiteBonCadeau}, dès ${euros(seances.famille.prix)}.`;
 
 const offres = [seances.grossesse, seances['nouveau-ne'], seances.famille];
 
 const etapes = [
-    { titre: 'Choisissez la séance', texte: 'Grossesse, nouveau-né ou famille : dites-moi ce qui ferait plaisir.' },
+    { titre: 'Choisissez la séance (famille, grossesse ou nouveau-né)', texte: 'Grossesse, nouveau-né ou famille : dites-moi ce qui ferait plaisir.' },
     { titre: 'Contactez-moi', texte: 'De préférence par le formulaire de contact, en précisant le prénom de la personne gâtée. Vous pouvez aussi m’appeler ou m’écrire sur Instagram.' },
-    { titre: 'Recevez le bon', texte: `Le bon se règle ${conditions.paiementBonCadeau} : je vous prépare ensuite un joli bon cadeau personnalisé, prêt à être offert.` },
-    { titre: 'Place à la séance', texte: `L’heureux bénéficiaire me contacte pour réserver sa date. Le bon est valable ${conditions.validiteBonCadeau}.` },
+    { titre: 'Recevez votre bon cadeau, prêt à imprimer', texte: `Le bon se règle ${conditions.paiementBonCadeau} : je vous prépare ensuite un joli bon cadeau personnalisé, prêt à être offert.` },
+    { titre: `Validité de ${conditions.validiteBonCadeau} sur Dijon, Chenôve et alentours`, texte: `L’heureux bénéficiaire me contacte pour réserver sa date. Le bon est valable ${conditions.validiteBonCadeau}.` },
 ];
 
-const occasions = ['Une future maman', 'Une naissance', 'La fête des mères', 'Un anniversaire', 'Noël', 'Des grands-parents gâteux'];
+const occasions = ['Une future maman', 'Une baby shower', 'Une naissance', 'La fête des mères', 'Un anniversaire', 'Noël', 'Des grands-parents gâteux'];
 </script>
 
 <template>
     <Seo
-        titre="Bon cadeau séance photo à Dijon"
+        titre="Bon Cadeau Séance Photo Dijon | Mélanie Photographie"
         :description="description"
         :json-ld="bonCadeauJsonLd(site, route, description)"
     />
@@ -43,7 +43,7 @@ const occasions = ['Une future maman', 'Une naissance', 'La fête des mères', '
     <EnTetePage
         :fil="[{ libelle: 'Bon cadeau' }]"
         surtitre="Bon cadeau"
-        titre="Offrir une séance photo"
+        titre="Offrir un bon cadeau séance photo à Dijon"
         manuscrit="Un souvenir pour la vie"
         :photo="photo"
         libelle-photo="Photo bon cadeau"
@@ -58,7 +58,7 @@ const occasions = ['Une future maman', 'Une naissance', 'La fête des mères', '
 
     <section class="bg-creme-50 py-20 sm:py-28">
         <div class="conteneur">
-            <TitreSection surtitre="Comment ça marche ?" titre="Un cadeau simple à offrir" />
+            <TitreSection surtitre="Comment ça marche ?" titre="Comment commander et utiliser votre carte cadeau ?" />
             <div class="mt-12">
                 <Etapes :etapes="etapes" />
             </div>
@@ -80,7 +80,8 @@ const occasions = ['Une future maman', 'Une naissance', 'La fête des mères', '
             </ul>
 
             <div class="mt-16 rounded-2xl bg-poudre-100 px-8 py-10 text-center">
-                <h2 class="text-2xl sm:text-3xl">Une jolie idée pour…</h2>
+                <h2 class="text-2xl text-balance sm:text-3xl">Une idée de cadeau de naissance ou de baby shower inoubliable</h2>
+                <p class="mt-3 text-cacao-700">Une jolie idée pour…</p>
                 <ul class="mt-6 flex flex-wrap justify-center gap-3">
                     <li v-for="occasion in occasions" :key="occasion" class="rounded-full bg-creme-50 px-5 py-2 text-[0.95rem] text-cacao-700">{{ occasion }}</li>
                 </ul>

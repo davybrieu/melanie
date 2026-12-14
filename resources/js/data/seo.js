@@ -1,5 +1,6 @@
 // Données structurées schema.org (JSON-LD) réutilisées par plusieurs pages.
-// N'y mettre que des informations publiées sur le site : ni adresse, ni horaires, ni avis inventés.
+// N'y mettre que des informations publiées sur le site : ni horaires, ni coordonnées GPS, ni avis inventés.
+// L'adresse (config/site.php) doit rester identique à celle de la fiche Google.
 
 import { conditions } from './conditions';
 import { parcours } from './parcours';
@@ -38,7 +39,7 @@ export const entrepriseJsonLd = (site) => ({
     '@type': 'LocalBusiness',
     '@id': idEntreprise(site),
     name: site.nom,
-    description: `${site.metier} à ${site.ville} et alentours.`,
+    description: `${site.metier} à ${site.ville} et alentours, basée à ${site.commune} (${site.code_postal}).`,
     url: `${site.url}/`,
     image: `${site.url}/images/marque/og-image.jpg`,
     logo: `${site.url}/images/marque/logo-mp.webp`,
@@ -48,7 +49,7 @@ export const entrepriseJsonLd = (site) => ({
     currenciesAccepted: 'EUR',
     paymentAccepted: conditions.paiements,
     knowsLanguage: 'fr',
-    // Ni rue ni coordonnées GPS : l'adresse professionnelle reste à fournir par Mélanie.
+    // Adresse affichée sur le site (pied de page, contact), à garder identique à celle de la fiche Google.
     address: {
         '@type': 'PostalAddress',
         streetAddress: site.adresse,
@@ -57,6 +58,7 @@ export const entrepriseJsonLd = (site) => ({
         addressRegion: site.region,
         addressCountry: 'FR',
     },
+    ...(site.googleUrl ? { hasMap: site.googleUrl } : {}),
     areaServed: zoneDesservie,
     hasOfferCatalog: {
         '@type': 'OfferCatalog',

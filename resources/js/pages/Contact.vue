@@ -89,8 +89,8 @@ function envoyer() {
 
 <template>
     <Seo
-        titre="Contact – réserver une séance photo à Dijon"
-        description="Parlons de votre projet de séance photo grossesse, nouveau-né ou famille à Dijon. Laissez-moi votre numéro : je vous rappelle généralement dans l’heure."
+        titre="Contact & Réservation Dijon | Mélanie Photographie"
+        :description="`Réservez votre séance photo grossesse, nouveau-né ou famille à Dijon et Chenôve. Contactez Mélanie Photographie par formulaire ou au ${site.telephone}.`"
         :json-ld="jsonLd"
     />
 
@@ -101,7 +101,9 @@ function envoyer() {
         <div class="conteneur max-w-3xl">
             <FilAriane :liens="[{ libelle: 'Contact' }]" />
 
-            <TitreSection class="mt-12" balise="h1" surtitre="Contact" titre="Parlons de votre projet" manuscrit="J’ai hâte de vous lire" />
+            <TitreSection class="mt-12" balise="h1" surtitre="Contact" titre="Contactez Mélanie Photographie pour réserver votre séance à Dijon" manuscrit="J’ai hâte de vous lire" />
+
+            <h2 v-if="!envoyee" class="mt-12 text-center text-[1.7rem] leading-tight sm:text-3xl">Parlons de votre projet photo</h2>
 
             <div v-if="page.flash?.sessionExpiree" class="mx-auto mt-10 max-w-2xl rounded-xl bg-poudre-100 px-5 py-4 text-center text-cacao-800" role="status">
                 La page était ouverte depuis longtemps : pouvez-vous renvoyer votre message ?
@@ -122,7 +124,7 @@ function envoyer() {
             <!-- Formulaire -->
             <form
                 v-else
-                class="mt-12 rounded-2xl border border-creme-300 bg-creme-50 p-6 shadow-[0_18px_40px_-30px_rgba(75,52,40,0.35)] sm:p-10"
+                class="mt-8 rounded-2xl border border-creme-300 bg-creme-50 p-6 shadow-[0_18px_40px_-30px_rgba(75,52,40,0.35)] sm:p-10"
                 novalidate
                 @submit.prevent="envoyer"
             >
@@ -180,10 +182,10 @@ function envoyer() {
                     />
                 </div>
 
-                <!-- Piège à robots : invisible pour les humains -->
+                <!-- Piège à robots : invisible pour les humains, ignoré par les lecteurs d'écran et le
+                     clavier, et sans texte, pour ne rien ajouter au contenu de la page -->
                 <div class="absolute -left-[9999px]" aria-hidden="true">
-                    <label for="site_web">Ne pas remplir</label>
-                    <input id="site_web" v-model="form.site_web" type="text" tabindex="-1" autocomplete="off" />
+                    <input id="site_web" v-model="form.site_web" name="site_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 </div>
 
                 <div v-if="cleCaptcha" class="mt-10">
@@ -205,7 +207,17 @@ function envoyer() {
 
             <!-- Autres moyens de contact -->
             <div class="mt-8 rounded-2xl border border-creme-300 bg-creme-50 px-6 py-10 text-center sm:px-10">
-                <h2 class="text-[1.7rem] leading-tight sm:text-3xl">Me contacter autrement</h2>
+                <h2 class="text-[1.7rem] leading-tight sm:text-3xl">Coordonnées et localisation à {{ site.commune }} ({{ site.code_postal }})</h2>
+                <address class="mt-6 flex flex-col items-center gap-3 text-[1.02rem] text-cacao-800 not-italic">
+                    <p class="inline-flex items-start gap-3 text-left">
+                        <Icone nom="localisation" class="mt-0.5 size-5 shrink-0 text-or-500" />
+                        <span>{{ site.nom }}<br />{{ site.adresse }}<br />{{ site.code_postal }} {{ site.commune }}</span>
+                    </p>
+                </address>
+                <p class="mt-3 text-[0.95rem] text-cacao-700">Accueil sur rendez-vous à {{ site.commune }} ; je me déplace aussi sur {{ site.ville }} et sa métropole.</p>
+                <p v-if="site.googleUrl" class="mt-4">
+                    <Bouton :href="site.googleUrl" externe variante="lien">Voir sur Google Maps</Bouton>
+                </p>
                 <ul class="mt-6 flex flex-col items-center gap-3 text-[1.02rem] text-cacao-800">
                     <li v-if="site.telephone">
                         <a :href="site.telephoneUrl" class="inline-flex items-center gap-3 transition-colors hover:text-brique">

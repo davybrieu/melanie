@@ -11,7 +11,7 @@ import Photo from '../components/Photo.vue';
 import Seo from '../components/Seo.vue';
 import TitreSection from '../components/TitreSection.vue';
 import { useSite } from '../composables/useSite';
-import { conditions } from '../data/conditions';
+import { conditions, rayon } from '../data/conditions';
 import { faqTarifs } from '../data/faq';
 import { euros, photoSupplementaire, photosIncluses, seances } from '../data/seances';
 import { serviceJsonLd } from '../data/seo';
@@ -31,6 +31,14 @@ const questions = faqTarifs.filter((_, i) => [1, 2, 3, 4, 7, 8, 10, 14].includes
 // Pas de FAQPage ici : les questions sont balisées une seule fois, sur la page FAQ.
 const jsonLd = computed(() => offres.map((offre) => serviceJsonLd(site.value, route, offre)));
 
+// Ce que comprend chaque séance (seances.js et conditions.js).
+const inclusPartout = [
+    `${photosIncluses} photos retouchées, choisies ensemble à la fin de la séance`,
+    `Des photos livrées en haute définition, ${conditions.livraison}`,
+    'Le prêt de tenues pour les séances grossesse et nouveau-né',
+    `${conditions.deplacements.replace('Déplacements', 'Les déplacements')}, sans frais`,
+];
+
 const engagements = [
     { icone: 'coeur', texte: 'Des images naturelles & authentiques' },
     { icone: 'appareil', texte: 'Douceur, bienveillance & patience' },
@@ -41,8 +49,8 @@ const engagements = [
 
 <template>
     <Seo
-        titre="Tarifs des séances photo grossesse, nouveau-né & famille"
-        :description="`Mes tarifs : séance grossesse ${euros(seances.grossesse.prix)}, nouveau-né ${euros(seances['nouveau-ne'].prix)}, famille ${euros(seances.famille.prix)}. ${photosIncluses} photos retouchées incluses, prêt de tenues pour la grossesse et le nouveau-né.`"
+        titre="Tarifs Séance Photo Dijon | Mélanie Photographie"
+        :description="`Découvrez les tarifs transparents de Mélanie Photographie à Dijon : séance famille dès ${euros(seances.famille.prix)}, grossesse et nouveau-né à ${euros(seances.grossesse.prix)}. ${photosIncluses} photos HD incluses.`"
         :json-ld="jsonLd"
     />
 
@@ -56,7 +64,7 @@ const engagements = [
         <div class="conteneur">
             <FilAriane :liens="[{ libelle: 'Tarifs' }]" />
 
-            <TitreSection class="mt-12" balise="h1" surtitre="Mes offres" titre="Tarifs des séances photo" manuscrit="Des souvenirs vrais, remplis d’émotions" />
+            <TitreSection class="mt-12" balise="h1" surtitre="Mes offres" titre="Tarifs des séances photo à Dijon et Chenôve" manuscrit="Des souvenirs vrais, remplis d’émotions" />
 
             <div class="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] lg:gap-10">
                 <div class="hidden flex-col gap-4 lg:flex">
@@ -65,7 +73,8 @@ const engagements = [
                     <Photo :photo="photos.famille" libelle="Photo famille" sizes="30vw" class="aspect-[5/4] flex-1 rounded-sm" />
                 </div>
                 <div class="space-y-5">
-                    <CarteTarif v-for="offre in offres" :key="offre.cle" :offre="offre" balise="h2" />
+                    <h2 class="text-center text-[1.7rem] leading-tight sm:text-3xl lg:text-left">Mes formules photo : grossesse, nouveau-né et famille</h2>
+                    <CarteTarif v-for="offre in offres" :key="offre.cle" :offre="offre" balise="h3" />
                 </div>
             </div>
 
@@ -109,7 +118,29 @@ const engagements = [
         </div>
     </section>
 
-    <section class="bg-creme-50 py-20 sm:py-28">
+    <!-- Ce qui est inclus et zone de déplacement -->
+    <section class="border-t border-creme-300 bg-creme-50 py-20 sm:py-28">
+        <div class="conteneur grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+                <TitreSection surtitre="Inclus" titre="Ce qui est inclus dans chaque prestation" :centre="false" class="text-center lg:text-left" />
+                <ul class="mt-8 space-y-4">
+                    <li v-for="inclus in inclusPartout" :key="inclus" class="flex items-start gap-4 text-[1.02rem] text-cacao-700">
+                        <Icone nom="coeur" class="mt-1 size-4 shrink-0 fill-poudre-300 text-poudre-400" />
+                        {{ inclus }}
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <TitreSection surtitre="Déplacements" :titre="`Zone de déplacement gratuite autour de Chenôve et Dijon (${rayon})`" :centre="false" class="text-center lg:text-left" />
+                <p class="texte-courant mt-8">
+                    Basée à {{ site.commune }}, aux portes de Dijon, je me déplace sans frais supplémentaires sur {{ conditions.zone }} : chez vous, ou en extérieur dans un lieu
+                    qui vous ressemble.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 sm:py-28">
         <div class="conteneur max-w-3xl">
             <TitreSection surtitre="Questions fréquentes" titre="Réservation, paiement, photos" />
             <div class="mt-12">

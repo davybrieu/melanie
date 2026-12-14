@@ -28,7 +28,7 @@ const site = useSite();
 const seance = seances['nouveau-ne'];
 
 // « Naissance » et « bébé » : les mots que les parents tapent aussi souvent que « nouveau-né ».
-const description = `Photographe naissance et nouveau-né à Dijon, formée et vaccinée contre la coqueluche : séance bébé à domicile, sa sécurité avant tout. Séance à ${euros(seance.prix)}.`;
+const description = `Photographe naissance à Dijon, formée et vaccinée contre la coqueluche. Séance photo nouveau-né tout en douceur à domicile ou sur rendez-vous. ${euros(seance.prix)}.`;
 
 // Pas de FAQPage ici : les questions sont balisées une seule fois, sur la page FAQ.
 const jsonLd = computed(() => serviceJsonLd(site.value, route, seance));
@@ -38,7 +38,7 @@ const jsonLd = computed(() => serviceJsonLd(site.value, route, seance));
 const atouts = [
     {
         icone: 'diplome',
-        titre: 'Formée au nouveau-né',
+        titre: 'Photographe formée au nouveau-né',
         texte: `Certificat du cours en ligne «\u00a0${parcours.formation.nom}\u00a0» de ${parcours.formation.studio} (${parcours.formation.plateforme}), avec tout un volet sur la sécurité de bébé.`,
     },
     { icone: 'vaccin', titre: 'Vaccinée contre la coqueluche', texte: 'Une protection recommandée pour toutes les personnes au contact des nourrissons.' },
@@ -58,8 +58,8 @@ const engagements = [
 
 const etapes = [
     { titre: 'Pendant la grossesse', texte: 'Vous réservez : je bloque une période autour de votre terme.' },
-    { titre: 'À la naissance', texte: 'Un petit message pour m’annoncer l’arrivée de bébé, et nous fixons la date, idéalement entre 5 et 15 jours.' },
-    { titre: 'Le jour J', texte: `Je viens chez vous : ${seance.duree} tout en douceur, à son rythme, avec pauses tétées et câlins.` },
+    { titre: 'Le meilleur moment : les 15 premiers jours de vie', texte: 'Un petit message pour m’annoncer l’arrivée de bébé, et nous fixons la date, idéalement entre 5 et 15 jours.' },
+    { titre: 'Des photos naturelles dans le cocon de votre domicile', texte: `Je viens chez vous : ${seance.duree} tout en douceur, à son rythme, avec pauses tétées et câlins.` },
     { titre: 'Vos souvenirs', texte: `Nous choisissons ensemble vos ${photosIncluses} photos préférées, que je retouche et vous livre en haute définition ${conditions.livraison}.` },
 ];
 
@@ -67,7 +67,7 @@ const moments = ['Bébé paisiblement endormi', 'Blotti dans vos bras', 'Ses min
 </script>
 
 <template>
-    <Seo titre="Photographe naissance et nouveau-né à Dijon" :description="description" :json-ld="jsonLd" />
+    <Seo titre="Photographe Nouveau-né Dijon | Mélanie Photographie" :description="description" :json-ld="jsonLd" />
 
     <EnTetePage
         :fil="[{ libelle: 'Nouveau-né' }]"
@@ -92,7 +92,7 @@ const moments = ['Bébé paisiblement endormi', 'Blotti dans vos bras', 'Ses min
     <section id="securite" class="relative isolate overflow-hidden border-y border-creme-300 bg-creme-50 py-20 sm:py-28">
         <Fleur variante="gypsophile-coeur" differee class="absolute -right-6 -bottom-6 -z-10 w-36 opacity-60 sm:w-48" />
         <div class="conteneur">
-            <TitreSection surtitre="Sécurité & bien-être" titre="Le bien-être de bébé passe avant tout" manuscrit="Douceur, bienveillance & patience" />
+            <TitreSection surtitre="Sécurité & bien-être" titre="Une séance photo pensée pour le confort et la sécurité de votre bébé" manuscrit="Douceur, bienveillance & patience" />
             <p class="texte-courant mx-auto mt-8 max-w-2xl text-center">
                 Un nouveau-né est fragile, et vous me confiez ce que vous avez de plus précieux. Chaque séance repose sur des règles simples, que je ne négocie jamais : la sécurité de bébé compte plus que n’importe quelle photo.
             </p>
@@ -121,9 +121,9 @@ const moments = ['Bébé paisiblement endormi', 'Blotti dans vos bras', 'Ses min
     <!-- Déroulement -->
     <section class="py-20 sm:py-28">
         <div class="conteneur">
-            <TitreSection surtitre="Déroulement" titre="Une séance photo naissance à domicile, dans votre cocon" />
+            <TitreSection surtitre="Déroulement" titre="Quand et comment organiser la séance naissance ?" />
             <p class="texte-courant mx-auto mt-8 max-w-2xl text-center">
-                Pas de trajet avec un nourrisson de quelques jours : je me déplace chez vous, à Dijon et dans les communes alentour ({{ communesCitees }}). Bébé reste dans son environnement, avec ses odeurs et ses repères, et vous restez dans votre bulle.
+                Pas de trajet avec un nourrisson de quelques jours : je me déplace chez vous. Bébé reste dans son environnement, avec ses odeurs et ses repères, et vous restez dans votre bulle.
             </p>
             <div class="mt-12">
                 <Etapes :etapes="etapes" />
@@ -143,6 +143,17 @@ const moments = ['Bébé paisiblement endormi', 'Blotti dans vos bras', 'Ses min
                     </li>
                 </ul>
             </div>
+        </div>
+    </section>
+
+    <!-- Ancrage local -->
+    <section class="border-y border-creme-300 bg-creme-50 py-20 sm:py-28">
+        <div class="conteneur max-w-3xl text-center">
+            <TitreSection surtitre="Près de chez vous" titre="Votre photographe bébé à Dijon, Chenôve et en Côte-d’Or" />
+            <p class="texte-courant mt-8 text-balance">
+                Installée à {{ site.commune }}, aux portes de Dijon, je viens chez vous pour la séance naissance, dans toute la métropole dijonnaise et en Côte-d’Or : {{ conditions.zone }}
+                ({{ communesCitees }}).
+            </p>
         </div>
     </section>
 

@@ -17,15 +17,15 @@ const toutes = categoriesFaq.flatMap((categorie) => categorie.questions);
 
 <template>
     <Seo
-        titre="Questions fréquentes – séances photo à Dijon"
-        description="Déroulement des séances, tenues, préparation de bébé, tarifs, réservation, livraison des photos : toutes les réponses de Mélanie, photographe à Dijon."
+        titre="FAQ Séance Photo Dijon | Mélanie Photographie"
+        description="Toutes les réponses à vos questions sur les séances photo grossesse, nouveau-né et famille à Dijon avec Mélanie Photographie."
         :json-ld="faqJsonLd(site, toutes)"
     />
 
     <section class="pt-8 pb-20 sm:pb-28">
         <div class="conteneur">
             <FilAriane :liens="[{ libelle: 'Questions fréquentes' }]" />
-            <TitreSection class="mt-12" balise="h1" surtitre="FAQ" titre="Questions fréquentes" manuscrit="Tout ce que vous voulez savoir">
+            <TitreSection class="mt-12" balise="h1" surtitre="FAQ" titre="Questions fréquentes sur vos séances photo à Dijon" manuscrit="Tout ce que vous voulez savoir">
                 <p class="texte-courant mx-auto mt-6 max-w-2xl">
                     Vous vous posez une question avant de réserver ? Vous trouverez sûrement la réponse ici. Sinon, écrivez-moi : je vous réponds avec plaisir.
                 </p>

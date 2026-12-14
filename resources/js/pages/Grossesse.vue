@@ -25,7 +25,7 @@ const route = inject('route');
 const site = useSite();
 const seance = seances.grossesse;
 
-const description = `Photographe grossesse à Dijon et alentours : une séance photo douce et naturelle, en extérieur ou à domicile, prêt de tenues inclus. Séance à ${euros(seance.prix)}.`;
+const description = `Immortalisez votre grossesse à Dijon avec Mélanie Photographie. Séance photo maternité en extérieur ou à domicile, prêt de tenues inclus. Dès ${euros(seance.prix)}.`;
 
 // Pas de FAQPage ici : les questions sont balisées une seule fois, sur la page FAQ.
 const jsonLd = computed(() => serviceJsonLd(site.value, route, seance));
@@ -39,21 +39,21 @@ const etapes = [
 ];
 
 const infos = [
-    { icone: 'calendrier', titre: 'Quand ?', texte: 'Entre le 7e et le 8e mois, quand le ventre est bien rond et que vous êtes encore à l’aise. Idéalement, réservez dès le 5e mois.' },
+    { icone: 'calendrier', titre: 'À quel mois de grossesse réserver sa séance ?', texte: 'Entre le 7e et le 8e mois, quand le ventre est bien rond et que vous êtes encore à l’aise. Idéalement, réservez dès le 5e mois.' },
     { icone: 'famille', titre: 'Avec qui ?', texte: 'Seule, avec votre partenaire, avec vos aînés… Chacun a sa place dans cette histoire.' },
-    { icone: 'soleil', titre: 'Où ?', texte: `En extérieur, dans la lumière dorée de fin de journée, ou chez vous pour une ambiance cocooning. ${conditions.deplacements} : ${communesCitees}` },
-    { icone: 'cintre', titre: 'Que porter ?', texte: 'Des matières fluides et des tons doux. Le prêt de tenues est inclus : robes et tissus pour sublimer votre silhouette.' },
+    { icone: 'soleil', titre: 'En extérieur (Parc de la Colombière, Plateau de Chenôve) ou à domicile', texte: `En extérieur, au Parc de la Colombière, sur le Plateau de Chenôve ou dans un lieu qui vous ressemble, dans la lumière dorée de fin de journée, ou chez vous pour une ambiance cocooning. ${conditions.deplacements} : ${communesCitees}` },
+    { icone: 'cintre', titre: 'Prêt de robes et tenues de grossesse inclus', texte: 'Des matières fluides et des tons doux. Le prêt de tenues est inclus : robes et tissus pour sublimer votre silhouette.' },
     { icone: 'horloge', titre: 'Combien de temps ?', texte: `${seance.duree} de séance, sans course contre la montre, avec des pauses dès que vous en avez besoin.` },
 ];
 </script>
 
 <template>
-    <Seo titre="Photographe grossesse à Dijon" :description="description" :json-ld="jsonLd" />
+    <Seo titre="Photographe Grossesse Dijon | Mélanie Photographie" :description="description" :json-ld="jsonLd" />
 
     <EnTetePage
         :fil="[{ libelle: 'Grossesse' }]"
         surtitre="Séance photo grossesse à Dijon"
-        titre="Photographe grossesse à Dijon"
+        titre="Photographe grossesse à Dijon : sublimez votre maternité"
         :manuscrit="seance.accroche"
         :photo="photos.hero"
         libelle-photo="Photo grossesse principale"
@@ -70,7 +70,7 @@ const infos = [
     <section class="bg-creme-50 py-20 sm:py-28">
         <div class="conteneur">
             <div class="mx-auto max-w-3xl text-center">
-                <TitreSection surtitre="Mon approche" titre="Un moment pour vous, rien que pour vous" />
+                <TitreSection surtitre="Mon approche" titre="Pourquoi réaliser une séance photo de grossesse ?" />
                 <p class="texte-courant mt-8">
                     Une séance photo grossesse, ce n’est pas une série de poses figées. C’est un moment pour vous : prendre le temps, vous sentir belle, célébrer ce corps qui porte la vie. Je vous guide avec douceur et je laisse la place aux gestes tendres, aux regards, aux rires, dans une lumière qui sublime votre ventre rond.
                 </p>
@@ -82,7 +82,7 @@ const infos = [
     <!-- Déroulement -->
     <section class="py-20 sm:py-28">
         <div class="conteneur">
-            <TitreSection surtitre="Déroulement" titre="Comment se passe la séance ?" />
+            <TitreSection surtitre="Déroulement" titre="Le déroulement de votre shooting maternité à Dijon et alentours" />
             <div class="mt-12">
                 <Etapes :etapes="etapes" />
             </div>
@@ -92,7 +92,8 @@ const infos = [
     <!-- Infos pratiques -->
     <section class="border-y border-creme-300 bg-creme-200/60 py-20 sm:py-28">
         <div class="conteneur">
-            <TitreSection surtitre="Infos pratiques" titre="Quand, où, avec qui ?" />
+            <!-- Pas de H2 ici : ces questions (H3) complètent le déroulement -->
+            <TitreSection surtitre="Infos pratiques" titre="Quand, où, avec qui ?" balise="p" />
             <ul class="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                 <li v-for="info in infos" :key="info.titre" class="flex gap-5">
                     <span class="grid size-14 shrink-0 place-items-center rounded-full bg-poudre-100 text-cacao-800">
@@ -110,7 +111,7 @@ const infos = [
     <!-- Tarif -->
     <section id="tarif" class="py-20 sm:py-28">
         <div class="conteneur max-w-4xl">
-            <TitreSection surtitre="Mes offres" coeurs titre="Tarif de la séance grossesse" />
+            <TitreSection surtitre="Mes offres" coeurs titre="Tarif et réservation de votre séance grossesse" />
             <div class="mt-12">
                 <CarteTarif :offre="seance" />
             </div>

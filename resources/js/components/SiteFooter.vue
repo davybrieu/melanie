@@ -2,7 +2,6 @@
 import { Link } from '@inertiajs/vue3';
 import { inject } from 'vue';
 import { useSite } from '../composables/useSite';
-import { conditions } from '../data/conditions';
 import Fleur from './Fleur.vue';
 import Icone from './Icone.vue';
 
@@ -44,6 +43,7 @@ const colonnes = [
                     <Link :href="route('accueil')" class="inline-block" aria-label="Mélanie Photographie, accueil">
                         <img src="/images/marque/logo-mp.webp" width="320" height="188" alt="Mélanie Photographie" loading="lazy" class="w-40" />
                     </Link>
+                    <p class="mt-5 text-[0.95rem] text-cacao-700">{{ site.metier }}</p>
                 </div>
 
                 <nav v-for="colonne in colonnes" :key="colonne.titre" :aria-label="colonne.titre" class="text-center lg:text-left">
@@ -57,17 +57,23 @@ const colonnes = [
 
                 <div class="text-center lg:text-left">
                     <p class="surtitre">Me trouver</p>
-                    <ul class="mt-5 space-y-3 text-[0.95rem]">
-                        <li class="inline-flex items-start gap-2.5">
+                    <!-- Nom, adresse et téléphone, identiques à ceux de la fiche Google (classement local) -->
+                    <address class="mt-5 space-y-3 text-[0.95rem] not-italic">
+                        <p class="font-serif text-lg text-cacao-800">{{ site.nom }}</p>
+                        <p class="inline-flex items-start gap-2.5">
                             <Icone nom="localisation" class="mt-0.5 size-5 shrink-0 text-or-500" />
-                            <span>{{ conditions.deplacements }}</span>
-                        </li>
-                        <li v-if="site.telephone">
+                            <span>
+                                {{ site.adresse }}<br />
+                                {{ site.code_postal }} {{ site.commune }} (agglomération de {{ site.ville }})
+                            </span>
+                        </p>
+                        <p v-if="site.telephone">
                             <a :href="site.telephoneUrl" class="inline-flex items-center gap-2.5 transition-colors hover:text-brique">
                                 <Icone nom="telephone" class="size-5 shrink-0 text-or-500" /> {{ site.telephone }}
                             </a>
-                        </li>
-                    </ul>
+                        </p>
+                        <p class="text-cacao-700">Accueil sur rendez-vous à {{ site.commune }} et déplacements sur {{ site.ville }} et sa métropole.</p>
+                    </address>
                     <ul class="mt-6 flex justify-center gap-3 lg:justify-start" aria-label="Réseaux sociaux">
                         <li v-for="reseau in site.reseaux" :key="reseau.nom">
                             <a

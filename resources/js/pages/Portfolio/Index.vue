@@ -18,7 +18,7 @@ defineProps({
 const route = inject('route');
 const site = useSite();
 
-const description = 'Découvrez le portfolio de Mélanie Photographie à Dijon : séances grossesse, nouveau-né et famille, des images douces, naturelles et lumineuses.';
+const description = 'Parcourez le portfolio de Mélanie Photographie à Dijon : galerie photos grossesse, nouveau-né et famille en lumière naturelle.';
 
 const jsonLd = computed(() =>
     pageJsonLd(site.value, 'CollectionPage', {
@@ -36,7 +36,7 @@ const jsonLd = computed(() =>
 
 <template>
     <Seo
-        titre="Portfolio – photographe grossesse, nouveau-né & famille"
+        titre="Portfolio Photographe Dijon | Mélanie Photographie"
         :description="description"
         :json-ld="jsonLd"
     />
@@ -44,7 +44,7 @@ const jsonLd = computed(() =>
     <section class="pt-8 pb-20 sm:pb-28">
         <div class="conteneur">
             <FilAriane :liens="[{ libelle: 'Portfolio' }]" />
-            <TitreSection class="mt-12" balise="h1" surtitre="Mon travail" titre="Portfolio grossesse, nouveau-né et famille" manuscrit="Des souvenirs vrais, remplis d’émotions">
+            <TitreSection class="mt-12" balise="h1" surtitre="Mon travail" titre="Portfolio : séances photo grossesse, nouveau-né et famille à Dijon" manuscrit="Des souvenirs vrais, remplis d’émotions">
                 <p class="texte-courant mx-auto mt-6 max-w-2xl">
                     Trois univers, une même envie : des images douces et naturelles, où l’on se reconnaît. Choisissez celui qui vous parle.
                 </p>
@@ -63,7 +63,7 @@ const jsonLd = computed(() =>
                         sizes="(min-width: 768px) 30vw, 100vw"
                         class="mx-auto aspect-[4/5] max-w-sm rounded-t-full"
                     />
-                    <h2 class="mt-7 text-2xl tracking-[0.14em] uppercase">{{ categorie.nom }}</h2>
+                    <h2 class="mt-7 text-2xl leading-snug text-balance">{{ categorie.galerie }}</h2>
                     <p class="manuscrit mt-1 text-[2.1rem]">{{ categorie.manuscrit }}</p>
                     <span class="mt-4 inline-flex items-center gap-2 text-[0.7rem] tracking-[0.24em] text-cacao-800 uppercase">
                         Voir la galerie

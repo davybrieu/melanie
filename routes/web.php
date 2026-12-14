@@ -19,6 +19,11 @@ Route::get('/photographe-grossesse-dijon', [PageController::class, 'grossesse'])
 Route::get('/photographe-nouveau-ne-dijon', [PageController::class, 'nouveauNe'])->name('nouveau-ne');
 Route::get('/photographe-famille-dijon', [PageController::class, 'famille'])->name('famille');
 
+// Anciennes adresses des pages séances : redirection définitive (301), qui transmet leur historique.
+Route::permanentRedirect('/grossesse', '/photographe-grossesse-dijon');
+Route::permanentRedirect('/nouveau-ne', '/photographe-nouveau-ne-dijon');
+Route::permanentRedirect('/famille', '/photographe-famille-dijon');
+
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio');
 Route::get('/portfolio/{categorie}', [PortfolioController::class, 'categorie'])
     ->whereIn('categorie', ['grossesse', 'nouveau-ne', 'famille'])

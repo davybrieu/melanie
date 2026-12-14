@@ -24,7 +24,7 @@ const route = inject('route');
 const site = useSite();
 const seance = seances.famille;
 
-const description = `Photographe famille à Dijon et alentours : une séance naturelle où les enfants restent des enfants, en extérieur ou à la maison. Séance à ${euros(seance.prix)}.`;
+const description = `Des photos de famille spontanées et lumineuses à Dijon et Chenôve. Séance photo bébé, enfant et fratrie en extérieur ou à la maison dès ${euros(seance.prix)}.`;
 
 // Pas de FAQPage ici : les questions sont balisées une seule fois, sur la page FAQ.
 const jsonLd = computed(() => serviceJsonLd(site.value, route, seance));
@@ -42,12 +42,12 @@ const moments = [
 </script>
 
 <template>
-    <Seo titre="Photographe famille à Dijon" :description="description" :json-ld="jsonLd" />
+    <Seo titre="Photographe Famille Dijon | Mélanie Photographie" :description="description" :json-ld="jsonLd" />
 
     <EnTetePage
         :fil="[{ libelle: 'Famille' }]"
         surtitre="Séance photo famille à Dijon"
-        titre="Photographe famille à Dijon"
+        titre="Photographe famille à Dijon : des souvenirs naturels et vivants"
         :manuscrit="seance.accroche"
         :photo="photos.hero"
         libelle-photo="Photo famille principale"
@@ -64,7 +64,7 @@ const moments = [
     <section class="bg-creme-50 py-20 sm:py-28">
         <div class="conteneur">
             <div class="mx-auto max-w-3xl text-center">
-                <TitreSection surtitre="L’expérience" titre="Une séance où les enfants ont le droit d’être des enfants" />
+                <TitreSection surtitre="L’expérience" titre="Des séances photo sans poses figées, au rythme de vos enfants" />
                 <div class="texte-courant mt-8 space-y-4">
                     <p>Oubliez les « Souris ! » et les rangs d’oignons. Pendant une séance famille, personne n’a besoin de rester sage : les enfants courent, sautent dans les flaques, font les pitres… et c’est exactement ce que j’ai envie de photographier.</p>
                     <p>Nous commençons par quelques photos tous ensemble, le temps que chacun prenne ses marques. Puis je vous propose des petits jeux et des moments complices : une course, une histoire chuchotée, un câlin géant. Je vous guide sans rien figer, pour que les émotions restent vraies.</p>
@@ -98,18 +98,25 @@ const moments = [
     <!-- Où -->
     <section class="border-y border-creme-300 bg-creme-200/60 py-20 sm:py-28">
         <div class="conteneur">
-            <TitreSection surtitre="Où ?" titre="En extérieur ou à la maison" />
-            <div class="mt-12 grid gap-5 md:grid-cols-2">
+            <TitreSection surtitre="Où ?" titre="Les plus beaux lieux pour un shooting famille autour de Dijon" />
+            <div class="mt-12 grid gap-5 lg:grid-cols-3">
                 <article class="rounded-2xl bg-creme-50 p-8 sm:p-10">
                     <Icone nom="soleil" class="size-9 text-or-500" />
-                    <h3 class="mt-5 text-2xl">En extérieur</h3>
+                    <h3 class="mt-5 text-2xl">Balade photo au Plateau de Chenôve et dans les vignes</h3>
                     <p class="texte-courant mt-3">
-                        Un parc, un champ, une forêt, un bord d’eau autour de Dijon : nous choisissons ensemble un lieu qui vous ressemble. La lumière douce de fin de journée donne des images chaleureuses, et les enfants ont de l’espace pour se défouler.
+                        Les hauteurs du Plateau de Chenôve et les vignes de la Côte de Nuits offrent de grands espaces et une vue dégagée : les enfants ont de la place pour courir, et la lumière douce de fin de journée donne des images chaleureuses.
+                    </p>
+                </article>
+                <article class="rounded-2xl bg-creme-50 p-8 sm:p-10">
+                    <Icone nom="brin" class="size-9 text-or-500" />
+                    <h3 class="mt-5 text-2xl">Séance en plein air au Parc de la Colombière ou au Jardin Darcy</h3>
+                    <p class="texte-courant mt-3">
+                        En plein cœur de Dijon, le Parc de la Colombière et le Jardin Darcy mêlent allées ombragées et beaux arbres. Un parc, un champ, une forêt, un bord d’eau : nous pouvons aussi choisir ensemble un autre lieu qui vous ressemble.
                     </p>
                 </article>
                 <article class="rounded-2xl bg-creme-50 p-8 sm:p-10">
                     <Icone nom="maison" class="size-9 text-or-500" />
-                    <h3 class="mt-5 text-2xl">À la maison</h3>
+                    <h3 class="mt-5 text-2xl">Séance cocooning à votre domicile</h3>
                     <p class="texte-courant mt-3">
                         Chez vous, dans votre cocon : batailles de coussins, histoires sur le lit, petit-déjeuner en pyjama… Des images intimes et pleines de vie, idéales avec un bébé ou quand la météo n’est pas de la partie.
                     </p>
@@ -122,7 +129,7 @@ const moments = [
     <!-- Tarif -->
     <section id="tarif" class="py-20 sm:py-28">
         <div class="conteneur max-w-4xl">
-            <TitreSection surtitre="Mes offres" coeurs titre="Tarif de la séance famille" />
+            <TitreSection surtitre="Mes offres" coeurs :titre="`Formule et tarif de votre séance photo famille (${euros(seance.prix)})`" />
             <div class="mt-12">
                 <CarteTarif :offre="seance" />
             </div>

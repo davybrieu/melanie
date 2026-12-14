@@ -31,7 +31,7 @@ const jsonLd = computed(() => [
 // (data/parcours.js). Ne rien inventer d'autre.
 const chapitres = [
     {
-        titre: 'Mon histoire',
+        titre: 'Maman de quatre enfants : ma sensibilité au service de vos souvenirs',
         paragraphes: [
             'J’ai créé Mélanie Photographie avec une envie toute simple : garder une trace des moments qui passent trop vite. Ces instants où tout change, où une famille s’agrandit, où l’on devient parent, où les enfants grandissent sans prévenir.',
             `La photographie me passionne depuis toute petite. J’ai fini par en faire mon métier, en parallèle de mon travail dans le milieu de la santé. Pour photographier les nouveau-nés en toute sécurité, je me suis formée avec le cours en ligne «\u00a0${parcours.formation.nom}\u00a0» de ${parcours.formation.formateurs}, sur ${parcours.formation.plateforme}.`,
@@ -47,6 +47,18 @@ const chapitres = [
         titre: 'Pourquoi la grossesse, les nouveau-nés et les familles',
         paragraphes: [
             'Parce que ce sont des moments éphémères. Un ventre n’est rond que quelques semaines, un nouveau-né change chaque jour, les enfants grandissent à toute vitesse. Ce sont aussi des moments chargés d’amour, et c’est précisément cet amour que j’aime photographier.',
+        ],
+    },
+    {
+        titre: 'Ma façon de photographier : douceur, patience et lumière naturelle',
+        paragraphes: [
+            'Je vous guide sans jamais figer les choses, à votre rythme et à celui de bébé. Je privilégie la lumière naturelle, douce et chaude, celle d’une fin de journée dehors ou d’une fenêtre chez vous : elle sublime les peaux, les regards et les petits gestes.',
+        ],
+    },
+    {
+        titre: 'Mon ancrage local à Chenôve (21300), aux portes de Dijon',
+        paragraphes: [
+            'Je vis à Chenôve, aux portes sud de Dijon. Je connais bien les lieux de la métropole dijonnaise où la lumière est belle : le Plateau de Chenôve, les vignes de la Côte de Nuits, le Parc de la Colombière… Je me déplace chez vous ou en extérieur, à Dijon, Talant, Marsannay-la-Côte, Longvic et dans les communes alentour.',
         ],
     },
 ];
@@ -100,8 +112,8 @@ const raisons = [
 
 <template>
     <Seo
-        titre="Mon univers – Mélanie, photographe à Dijon"
-        description="Bonjour, moi c’est Mélanie, photographe grossesse, nouveau-né et famille à Dijon. Mon histoire, ma façon de travailler et ce qui me tient à cœur."
+        titre="À Propos & Univers | Mélanie Photographie Dijon & Chenôve"
+        :description="`Découvrez l’univers de Mélanie, maman de ${parcours.enfants} enfants et photographe spécialisée grossesse, nouveau-né et famille basée à Chenôve près de Dijon.`"
         :json-ld="jsonLd"
     />
 
@@ -114,11 +126,11 @@ const raisons = [
                 <Photo :photo="photos.portrait" prioritaire libelle="Grand portrait de Mélanie" sizes="(min-width: 1024px) 45vw, 100vw" class="mx-auto aspect-[4/5] w-full max-w-lg rounded-t-full" />
                 <div class="text-center lg:text-left">
                     <p class="surtitre">Mon univers</p>
-                    <h1 class="mt-3 text-[2.5rem] leading-[1.1] sm:text-[3.4rem]">Bonjour, moi c’est Mélanie.</h1>
+                    <h1 class="mt-3 text-[2.5rem] leading-[1.1] text-balance sm:text-[3.4rem]">Qui suis-je ? Mélanie, votre photographe à Dijon et Chenôve</h1>
                     <p class="mt-4">
                         <span class="manuscrit relative isolate inline-block px-7 pt-3 pb-1 text-[2.3rem] sm:text-[2.6rem]">
                             <Pinceau class="text-poudre-200" />
-                            Enchantée !
+                            Bonjour, moi c’est Mélanie !
                         </span>
                     </p>
                     <div class="texte-courant mt-7 space-y-4">

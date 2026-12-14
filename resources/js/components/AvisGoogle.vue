@@ -60,7 +60,7 @@ onBeforeUnmount(() => observateur?.disconnect());
 <template>
     <section class="py-24 sm:py-32">
         <div class="conteneur">
-            <TitreSection surtitre="Avis Google" titre="Ils m’ont fait confiance" />
+            <TitreSection surtitre="Avis Google" titre="Les avis des familles de Dijon et Chenôve" />
 
             <div class="mt-8 flex flex-col items-center gap-2 text-center">
                 <p class="flex items-center gap-4">

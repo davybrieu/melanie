@@ -6,7 +6,7 @@
 export const validiteBonCadeauMois = 6;
 
 // Rayon des déplacements autour de Dijon, à mes frais (fourni par Mélanie).
-const rayon = '40\u00a0km';
+export const rayon = '40\u00a0km';
 
 export const conditions = {
     // Réservation et paiement : un acompte pour une séance ; un bon cadeau se règle en totalité.
@@ -31,7 +31,7 @@ export const conditions = {
     // FAQ, les CGV, les données structurées (areaServed) et llms.txt. Codes postaux vérifiés sur
     // geo.api.gouv.fr.
     zone: `Dijon et ses alentours, dans un rayon de ${rayon}`,
-    // Mention courte : en-tête de l'accueil, page tarifs, appel à réserver, pied de page…
+    // Mention courte : en-tête de l'accueil, page tarifs, appel à réserver… (le pied de page affiche l'adresse)
     deplacements: `Déplacements sur Dijon et alentours (${rayon})`,
     communes: [
         { nom: 'Dijon', codePostal: '21000' },
@@ -57,7 +57,7 @@ export const conditions = {
     ],
 };
 
-// Quelques communes desservies, citées dans le texte des pages séances : la liste complète est sur l'accueil.
+// Quelques communes desservies, citées dans le texte des pages séances (la liste complète n'est plus que dans les données structurées et llms.txt).
 export const communesCitees = `${conditions.communes
     .slice(1, 7)
     .map((commune) => commune.nom)

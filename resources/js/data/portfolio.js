@@ -3,6 +3,7 @@
 export const categoriesPortfolio = {
     grossesse: {
         nom: 'Grossesse',
+        galerie: 'Galerie Maternité et Grossesse',
         titre: 'Portfolio grossesse',
         manuscrit: 'Un moment rien qu’à vous',
         intro: 'Ventres ronds dans la lumière dorée, mains posées, regards complices : quelques images de séances grossesse réalisées à Dijon et alentours.',
@@ -12,6 +13,7 @@ export const categoriesPortfolio = {
     },
     'nouveau-ne': {
         nom: 'Nouveau-né',
+        galerie: 'Galerie Naissance et Nouveau-né',
         titre: 'Portfolio nouveau-né',
         manuscrit: 'Des premiers instants précieux',
         intro: 'Petits doigts, joues rebondies, premiers câlins : des séances nouveau-né tout en douceur, au rythme de bébé.',
@@ -21,6 +23,7 @@ export const categoriesPortfolio = {
     },
     famille: {
         nom: 'Famille',
+        galerie: 'Galerie Bébé et Famille',
         titre: 'Portfolio famille',
         manuscrit: 'Votre tribu, votre histoire',
         intro: 'Des rires, des jeux, des câlins : des familles photographiées telles qu’elles sont, en extérieur ou à la maison.',

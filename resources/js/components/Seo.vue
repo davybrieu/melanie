@@ -3,7 +3,8 @@ import { Head, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
 const props = defineProps({
-    // Titre sans suffixe : « | Mélanie Photographie » est ajouté ci-dessous s'il tient.
+    // Titre sans suffixe : « | Mélanie Photographie » est ajouté ci-dessous s'il tient,
+    // sauf si le titre nomme déjà la marque.
     titre: { type: String, required: true },
     description: { type: String, required: true },
     jsonLd: { type: [Object, Array], default: null },
@@ -16,7 +17,10 @@ const site = computed(() => page.props.site);
 // Google tronque les titres au-delà d'environ 60 caractères : le suffixe de marque n'est
 // ajouté que s'il tient. Sinon, le titre reste seul (Google affiche de toute façon le nom
 // du site au-dessus du résultat).
+// Un titre qui contient déjà la marque (« … | Mélanie Photographie ») est gardé tel quel.
 const titreComplet = computed(() => {
+    if (props.titre.includes(site.value.nom)) return props.titre;
+
     const avecMarque = `${props.titre} | ${site.value.nom}`;
 
     return avecMarque.length <= 60 ? avecMarque : props.titre;
