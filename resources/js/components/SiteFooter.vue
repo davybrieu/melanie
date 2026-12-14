@@ -1,6 +1,7 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
 import { inject } from 'vue';
+import { useConsentement } from '../composables/useConsentement';
 import { useSite } from '../composables/useSite';
 import CarteGoogle from './CarteGoogle.vue';
 import Fleur from './Fleur.vue';
@@ -8,6 +9,7 @@ import Icone from './Icone.vue';
 
 const route = inject('route');
 const site = useSite();
+const { rouvrir } = useConsentement();
 const annee = new Date().getFullYear();
 
 const colonnes = [
@@ -104,6 +106,7 @@ const colonnes = [
                     <li><Link :href="route('mentions-legales')" class="hover:text-cacao-800">Mentions légales</Link></li>
                     <li><Link :href="route('confidentialite')" class="hover:text-cacao-800">Confidentialité</Link></li>
                     <li><Link :href="route('cgv')" class="hover:text-cacao-800">CGV</Link></li>
+                    <li><button type="button" class="hover:text-cacao-800" @click="rouvrir">Gestion des cookies</button></li>
                 </ul>
             </div>
         </div>

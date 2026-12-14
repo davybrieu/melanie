@@ -1,6 +1,7 @@
 <script setup>
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed, inject } from 'vue';
+import BandeauCookies from '../components/BandeauCookies.vue';
 import Icone from '../components/Icone.vue';
 import SiteFooter from '../components/SiteFooter.vue';
 import SiteHeader from '../components/SiteHeader.vue';
@@ -21,6 +22,7 @@ const reserverMobile = computed(() => !page.url.startsWith(route('contact', unde
         <slot />
     </main>
     <SiteFooter />
+    <BandeauCookies />
 
     <template v-if="reserverMobile">
         <!-- Réserve la hauteur du bouton pour qu'il ne cache pas le bas du pied de page -->
