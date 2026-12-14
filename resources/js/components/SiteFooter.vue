@@ -29,7 +29,8 @@ const colonnes = [
             { libelle: 'Portfolio', route: 'portfolio' },
             { libelle: 'Mon univers', route: 'a-propos' },
             { libelle: 'Questions fréquentes', route: 'faq' },
-            { libelle: 'Laisser un avis Google', route: 'avis' },
+            // Page externe (Google) : lien classique, pas de navigation Inertia (voir le modèle).
+            { libelle: 'Laisser un avis Google', route: 'avis', externe: true },
             { libelle: 'Contact', route: 'contact' },
         ],
     },
@@ -53,7 +54,17 @@ const colonnes = [
                     <p class="surtitre">{{ colonne.titre }}</p>
                     <ul class="mt-5 space-y-3">
                         <li v-for="lien in colonne.liens" :key="lien.route">
-                            <Link :href="route(lien.route)" class="text-[0.95rem] text-cacao-700 transition-colors hover:text-brique">{{ lien.libelle }}</Link>
+                            <!-- /avis redirige vers Google : en navigation Inertia (requête XHR), le navigateur bloque
+                                 cette redirection vers un autre site et rien ne se passe. D'où une balise <a> classique. -->
+                            <a
+                                v-if="lien.externe"
+                                :href="route(lien.route)"
+                                target="_blank"
+                                rel="noopener"
+                                class="text-[0.95rem] text-cacao-700 transition-colors hover:text-brique"
+                                >{{ lien.libelle }}</a
+                            >
+                            <Link v-else :href="route(lien.route)" class="text-[0.95rem] text-cacao-700 transition-colors hover:text-brique">{{ lien.libelle }}</Link>
                         </li>
                     </ul>
                 </nav>
