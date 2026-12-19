@@ -90,13 +90,47 @@ class FicheGoogle
             $page = $reponse->json('nextPageToken');
         } while ($page);
 
+        $champs = array_keys($reponse->json() ?? []);
+
+        // L'ancienne API peut ne renvoyer que la note et le nombre : la nouvelle API des avis prend le relais.
+        if ($avis === [] && (int) $reponse->json('totalReviewCount', 0) > 0) {
+            [$avis, $champs] = $this->lireNouvelleApi($jeton, $fiche);
+        }
+
         return [
             'note' => $reponse->json('averageRating'),
             'nombre' => (int) $reponse->json('totalReviewCount', 0),
             'avis' => $avis,
             // Champs de la dernière réponse, pour comprendre une liste vide.
-            'champs' => array_keys($reponse->json() ?? []),
+            'champs' => $champs,
         ];
+    }
+
+    /**
+     * Avis par la Business Profile Reviews API (businessprofilereviews.googleapis.com, à activer dans
+     * le projet Google Cloud), dont la fiche se désigne par « locations/… » seulement.
+     *
+     * @return array{0: list<array{identifiant: string, auteur: string, note: int, texte: string, publie_le: string}>, 1: list<string>}
+     */
+    private function lireNouvelleApi(string $jeton, string $fiche): array
+    {
+        $parent = 'locations/'.Str::afterLast($fiche, 'locations/');
+        $avis = [];
+        $page = null;
+
+        do {
+            $reponse = $this->client($jeton)
+                ->get("https://businessprofilereviews.googleapis.com/v1alpha/{$parent}/reviews", array_filter(['pageSize' => 50, 'pageToken' => $page]))
+                ->throw();
+
+            foreach ($reponse->json('reviews', []) as $avisGoogle) {
+                $avis[] = $this->avis($avisGoogle);
+            }
+
+            $page = $reponse->json('nextPageToken');
+        } while ($page);
+
+        return [$avis, array_keys($reponse->json() ?? [])];
     }
 
     /**
@@ -172,9 +206,10 @@ class FicheGoogle
     private function avis(array $avis): array
     {
         return [
-            'identifiant' => $avis['reviewId'],
+            'identifiant' => $avis['reviewId'] ?? Str::afterLast($avis['name'], '/'),
             'auteur' => $this->auteur($avis['reviewer'] ?? []),
-            'note' => self::ETOILES[$avis['starRating'] ?? ''] ?? 0,
+            // Énumération ONE…FIVE dans l'ancienne API, entier de 1 à 5 dans la nouvelle.
+            'note' => is_int($avis['starRating'] ?? null) ? $avis['starRating'] : (self::ETOILES[$avis['starRating'] ?? ''] ?? 0),
             'texte' => $this->texte($avis['comment'] ?? ''),
             'publie_le' => Carbon::parse($avis['createTime'])->utc()->toDateTimeString(),
         ];

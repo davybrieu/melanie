@@ -84,7 +84,7 @@ L'accueil affiche la note de la fiche Google et tous ses avis, mis à jour chaqu
 
 1. **Projet** : créez un projet sur [console.cloud.google.com](https://console.cloud.google.com) et notez son numéro.
 2. **Accès à l'API** : demandez-le avec le [formulaire de Google](https://support.google.com/business/contact/api_default) (« Application for Basic API Access »), avec le numéro du projet et l'adresse du site. Réponse sous 14 jours environ.
-3. **API** : une fois l'accès accordé, activez dans le projet « Google My Business API », « My Business Account Management API » et « My Business Business Information API ».
+3. **API** : une fois l'accès accordé, activez dans le projet « Google My Business API », « My Business Account Management API », « My Business Business Information API » et « Business Profile Reviews API ».
 4. **Écran de consentement OAuth** : type « External », puis publiez-le (« In production »). En test, le jeton d'actualisation expire au bout de 7 jours.
 5. **Identifiants** : créez un ID client OAuth de type « Application Web », avec l'URI de redirection autorisée `https://www.melanie-photographie.fr/google/oauth/callback`. Notez l'ID client et le code secret.
 6. **Forge** : dans Environment, renseignez `GOOGLE_BUSINESS_CLIENT_ID` et `GOOGLE_BUSINESS_CLIENT_SECRET`, activez « Laravel Scheduler » (onglet Overview du site) et redéployez.
