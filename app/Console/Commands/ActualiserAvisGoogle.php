@@ -29,7 +29,7 @@ class ActualiserAvisGoogle extends Command
     public function handle(FicheGoogle $ficheGoogle): int
     {
         if (! FicheGoogle::actif()) {
-            $this->warn('Accès à la fiche Google non configuré (GOOGLE_BUSINESS_* dans le .env) : rien à actualiser.');
+            $this->warn('Accès à la fiche Google non configuré (GOOGLE_BUSINESS_* dans le .env, puis php artisan avis:connecter) : rien à actualiser.');
 
             return self::SUCCESS;
         }

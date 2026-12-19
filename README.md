@@ -86,14 +86,11 @@ L'accueil affiche la note de la fiche Google et les avis choisis dans l'espace d
 2. **Accès à l'API** : demandez-le avec le [formulaire de Google](https://support.google.com/business/contact/api_default) (« Application for Basic API Access »), avec le numéro du projet et l'adresse du site. Réponse sous 14 jours environ.
 3. **API** : une fois l'accès accordé, activez dans le projet « Google My Business API », « My Business Account Management API » et « My Business Business Information API ».
 4. **Écran de consentement OAuth** : type « External », puis publiez-le (« In production »). En test, le jeton d'actualisation expire au bout de 7 jours.
-5. **Identifiants** : créez un ID client OAuth de type « Application Web », avec l'URI de redirection autorisée `https://developers.google.com/oauthplayground`. Notez l'ID client et le code secret.
-6. **Jeton d'actualisation** (refresh token), sur [l'OAuth Playground](https://developers.google.com/oauthplayground) :
-   - roue dentée : cochez « Use your own OAuth credentials », collez l'ID client et le code secret, et laissez « Access type » sur « Offline » ;
-   - étape 1 : saisissez la portée `https://www.googleapis.com/auth/business.manage` (champ « Input your own scopes »), cliquez sur « Authorize APIs » et connectez-vous avec le compte de la fiche ; à l'avertissement « Google n'a pas validé cette application », continuez ;
-   - étape 2 : cliquez sur « Exchange authorization code for tokens » et copiez le « Refresh token ».
-7. **Forge** : dans Environment, renseignez `GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET` et `GOOGLE_BUSINESS_REFRESH_TOKEN`, activez « Laravel Scheduler » (onglet Overview du site), redéployez, puis lancez une fois `php artisan avis:actualiser` (onglet Commands).
+5. **Identifiants** : créez un ID client OAuth de type « Application Web », avec l'URI de redirection autorisée `https://www.melanie-photographie.fr/google/oauth/callback`. Notez l'ID client et le code secret.
+6. **Forge** : dans Environment, renseignez `GOOGLE_BUSINESS_CLIENT_ID` et `GOOGLE_BUSINESS_CLIENT_SECRET`, activez « Laravel Scheduler » (onglet Overview du site) et redéployez.
+7. **Connexion de la fiche** : lancez `php artisan avis:connecter` (onglet Commands). Elle affiche un lien, valable 15 minutes : ouvrez-le avec le compte Google de la fiche et acceptez (à l'avertissement « Google n'a pas validé cette application », continuez). Une page confirme le nom de la fiche reliée : le jeton d'actualisation est enregistré, chiffré, dans la base (table `connexion_google`). Lancez enfin une fois `php artisan avis:actualiser`.
 
-Le jeton d'actualisation n'a pas de date d'expiration : utilisé chaque jour, il reste valable. Il faut en créer un nouveau (étape 6) seulement si Google le révoque : accès retiré depuis le compte Google, écran de consentement repassé en test, ou plus de 100 jetons créés pour le même ID client (les plus anciens sont annulés). La commande échoue alors (`invalid_grant`) : l'erreur est consignée dans le journal de Laravel (`storage/logs`), sans e-mail, et la date de dernière mise à jour de la page Avis Google de l'espace de gestion n'avance plus. Une panne passagère de Google (erreur 503 par exemple) est retentée, et la mise à jour du lendemain prend le relais. Tant que la mise à jour échoue, la note et les avis déjà enregistrés restent affichés, et la commande réessaie chaque matin. Les règles des Business Profile APIs limitent pourtant ce stockage à 30 jours, sous peine de désactivation du projet API : Mélanie a choisi de garder les avis au-delà.
+Le jeton d'actualisation n'a pas de date d'expiration : utilisé chaque jour, il reste valable. Il faut relancer `php artisan avis:connecter` (étape 7) seulement si Google le révoque : accès retiré depuis le compte Google, écran de consentement repassé en test, ou plus de 100 jetons créés pour le même ID client (les plus anciens sont annulés). La commande échoue alors (`invalid_grant`) : l'erreur est consignée dans le journal de Laravel (`storage/logs`), sans e-mail, et la date de dernière mise à jour de la page Avis Google de l'espace de gestion n'avance plus. Une panne passagère de Google (erreur 503 par exemple) est retentée, et la mise à jour du lendemain prend le relais. Tant que la mise à jour échoue, la note et les avis déjà enregistrés restent affichés, et la commande réessaie chaque matin. Les règles des Business Profile APIs limitent pourtant ce stockage à 30 jours, sous peine de désactivation du projet API : Mélanie a choisi de garder les avis au-delà.
 
 ## Espace de gestion
 
@@ -136,7 +133,7 @@ Les autres images du site (logos, décors) sont aussi en WebP. Pour en ajouter u
 | Téléphone | `.env` (`SITE_TELEPHONE`) et `config/site.php` |
 | Anti-spam du formulaire (hCaptcha) | `.env` (`HCAPTCHA_SITE_KEY`, `HCAPTCHA_SECRET`) |
 | Fiche Google (Place ID) | `config/site.php` |
-| Avis Google (Business Profile API) | `.env` (`GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET`, `GOOGLE_BUSINESS_REFRESH_TOKEN`) |
+| Avis Google (Business Profile API) | `.env` (`GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET`), puis `php artisan avis:connecter` |
 | Avis affichés sur l'accueil | espace de gestion, page « Avis Google » (`/admin/avis`) |
 | Accès à l'espace de gestion (`/admin`) | `.env` (`ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE`) |
 | Textes des pages | `resources/js/pages/*.vue` |

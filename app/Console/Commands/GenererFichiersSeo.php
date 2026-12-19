@@ -57,7 +57,7 @@ class GenererFichiersSeo extends Command
      */
     private function robots(string $racine): string
     {
-        return "User-agent: *\nAllow: /\nDisallow: /up\n\nSitemap: {$racine}/sitemap.xml\n";
+        return "User-agent: *\nAllow: /\nDisallow: /up\nDisallow: /google/\n\nSitemap: {$racine}/sitemap.xml\n";
     }
 
     private function ecrire(string $nom, string $contenu): void

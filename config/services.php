@@ -41,6 +41,7 @@ return [
     'google_business' => [
         'client_id' => env('GOOGLE_BUSINESS_CLIENT_ID'),
         'client_secret' => env('GOOGLE_BUSINESS_CLIENT_SECRET'),
+        // Ancienne méthode (OAuth Playground) : sert seulement tant qu'avis:connecter n'a pas été lancée.
         'refresh_token' => env('GOOGLE_BUSINESS_REFRESH_TOKEN'),
     ],
 

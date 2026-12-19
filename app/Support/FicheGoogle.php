@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\ConnexionGoogle;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
@@ -14,20 +15,53 @@ use Throwable;
 /**
  * Fiche Google de Mélanie, lue par la Business Profile API : note globale, nombre d'avis et avis.
  *
- * L'accès passe par OAuth, avec le compte propriétaire de la fiche (config/services.php, depuis
- * le .env) : identifiant et secret du client OAuth, et jeton d'actualisation obtenu une fois pour
- * toutes (portée business.manage). La fiche est retrouvée parmi celles du compte par son
- * Place ID (config/site.php).
+ * L'accès passe par OAuth, avec le compte propriétaire de la fiche : identifiant et secret du
+ * client OAuth dans le .env, jeton d'actualisation et chemin de la fiche dans la base, enregistrés
+ * par la commande avis:connecter (portée business.manage). La fiche y est retrouvée parmi celles
+ * du compte par son Place ID (config/site.php).
  */
 class FicheGoogle
 {
     private const ETOILES = ['ONE' => 1, 'TWO' => 2, 'THREE' => 3, 'FOUR' => 4, 'FIVE' => 5];
 
+    private const PORTEE = 'https://www.googleapis.com/auth/business.manage';
+
     public static function actif(): bool
     {
         return filled(config('services.google_business.client_id'))
             && filled(config('services.google_business.client_secret'))
-            && filled(config('services.google_business.refresh_token'));
+            && (ConnexionGoogle::actuelle() !== null || filled(config('services.google_business.refresh_token')));
+    }
+
+    public static function adresseDeRetour(): string
+    {
+        return rtrim(config('app.url'), '/').'/google/oauth/callback';
+    }
+
+    /** Lien d'autorisation Google ; « consent » force la remise d'un jeton d'actualisation. */
+    public function lienAutorisation(string $etat): string
+    {
+        return 'https://accounts.google.com/o/oauth2/v2/auth?'.http_build_query([
+            'client_id' => config('services.google_business.client_id'),
+            'redirect_uri' => self::adresseDeRetour(),
+            'response_type' => 'code',
+            'scope' => self::PORTEE,
+            'access_type' => 'offline',
+            'prompt' => 'consent',
+            'state' => $etat,
+        ]);
+    }
+
+    /** @return array<string, mixed> jetons d'accès et d'actualisation */
+    public function echangerCode(string $code): array
+    {
+        return $this->requete()->asForm()->post('https://oauth2.googleapis.com/token', [
+            'grant_type' => 'authorization_code',
+            'code' => $code,
+            'client_id' => config('services.google_business.client_id'),
+            'client_secret' => config('services.google_business.client_secret'),
+            'redirect_uri' => self::adresseDeRetour(),
+        ])->throw()->json();
     }
 
     /**
@@ -37,8 +71,9 @@ class FicheGoogle
      */
     public function lire(): array
     {
-        $jeton = $this->jeton();
-        $fiche = $this->fiche($jeton);
+        $connexion = ConnexionGoogle::actuelle();
+        $jeton = $this->jeton($connexion?->jeton_actualisation ?? config('services.google_business.refresh_token'));
+        $fiche = $connexion?->fiche ?? $this->trouverFiche($jeton)['fiche'];
         $avis = [];
         $page = null;
 
@@ -62,18 +97,22 @@ class FicheGoogle
     }
 
     /** Jeton d'accès d'une heure, obtenu avec le jeton d'actualisation. */
-    private function jeton(): string
+    private function jeton(string $jetonActualisation): string
     {
         return $this->requete()->asForm()->post('https://oauth2.googleapis.com/token', [
             'grant_type' => 'refresh_token',
             'client_id' => config('services.google_business.client_id'),
             'client_secret' => config('services.google_business.client_secret'),
-            'refresh_token' => config('services.google_business.refresh_token'),
+            'refresh_token' => $jetonActualisation,
         ])->throw()->json('access_token');
     }
 
-    /** Chemin de la fiche pour l'API des avis (accounts/…/locations/…), retrouvée par son Place ID. */
-    private function fiche(string $jeton): string
+    /**
+     * Chemin de la fiche pour l'API des avis (accounts/…/locations/…), retrouvée par son Place ID.
+     *
+     * @return array{fiche: string, nom_fiche: ?string}
+     */
+    public function trouverFiche(string $jeton): array
     {
         $placeId = config('site.google_place_id');
         $comptes = $this->client($jeton)
@@ -82,12 +121,12 @@ class FicheGoogle
 
         foreach ($comptes as $compte) {
             $fiches = $this->client($jeton)
-                ->get("https://mybusinessbusinessinformation.googleapis.com/v1/{$compte['name']}/locations", ['readMask' => 'name,metadata', 'pageSize' => 100])
+                ->get("https://mybusinessbusinessinformation.googleapis.com/v1/{$compte['name']}/locations", ['readMask' => 'name,title,metadata', 'pageSize' => 100])
                 ->throw()->json('locations', []);
 
             foreach ($fiches as $fiche) {
                 if (($fiche['metadata']['placeId'] ?? null) === $placeId) {
-                    return "{$compte['name']}/{$fiche['name']}";
+                    return ['fiche' => "{$compte['name']}/{$fiche['name']}", 'nom_fiche' => $fiche['title'] ?? null];
                 }
             }
         }
