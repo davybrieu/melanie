@@ -80,7 +80,7 @@ Relancez-la à chaque déploiement. Toute nouvelle page publique doit être ajou
 
 ## Avis Google
 
-L'accueil affiche la note de la fiche Google et les avis choisis dans l'espace de gestion (voir « Espace de gestion »), mis à jour chaque matin par `php artisan app:sync-google-reviews` (Business Profile API). Mise en place, une fois pour toutes, avec le compte Google propriétaire de la fiche :
+L'accueil affiche la note de la fiche Google et tous ses avis, mis à jour chaque matin par `php artisan app:sync-google-reviews` (Business Profile API). Mise en place, une fois pour toutes, avec le compte Google propriétaire de la fiche :
 
 1. **Projet** : créez un projet sur [console.cloud.google.com](https://console.cloud.google.com) et notez son numéro.
 2. **Accès à l'API** : demandez-le avec le [formulaire de Google](https://support.google.com/business/contact/api_default) (« Application for Basic API Access »), avec le numéro du projet et l'adresse du site. Réponse sous 14 jours environ.
@@ -90,11 +90,11 @@ L'accueil affiche la note de la fiche Google et les avis choisis dans l'espace d
 6. **Forge** : dans Environment, renseignez `GOOGLE_BUSINESS_CLIENT_ID` et `GOOGLE_BUSINESS_CLIENT_SECRET`, activez « Laravel Scheduler » (onglet Overview du site) et redéployez.
 7. **Connexion de la fiche** : lancez `php artisan google:connect` (onglet Commands). Elle affiche un lien, valable 15 minutes : ouvrez-le avec le compte Google de la fiche et acceptez (à l'avertissement « Google n'a pas validé cette application », continuez). Une page confirme le nom de la fiche reliée : le jeton d'actualisation est enregistré, chiffré, dans la base (table `connexion_google`). Lancez enfin une fois `php artisan app:sync-google-reviews`.
 
-Le jeton d'actualisation n'a pas de date d'expiration : utilisé chaque jour, il reste valable. Il faut relancer `php artisan google:connect` (étape 7) seulement si Google le révoque : accès retiré depuis le compte Google, écran de consentement repassé en test, ou plus de 100 jetons créés pour le même ID client (les plus anciens sont annulés). La commande échoue alors (`invalid_grant`) : l'erreur est consignée dans le journal de Laravel (`storage/logs`), sans e-mail, et la date de dernière mise à jour de la page Avis Google de l'espace de gestion n'avance plus. Une panne passagère de Google (erreur 503 par exemple) est retentée, et la mise à jour du lendemain prend le relais. Tant que la mise à jour échoue, la note et les avis déjà enregistrés restent affichés, et la commande réessaie chaque matin. Les règles des Business Profile APIs limitent pourtant ce stockage à 30 jours, sous peine de désactivation du projet API : Mélanie a choisi de garder les avis au-delà.
+Le jeton d'actualisation n'a pas de date d'expiration : utilisé chaque jour, il reste valable. Il faut relancer `php artisan google:connect` (étape 7) seulement si Google le révoque : accès retiré depuis le compte Google, écran de consentement repassé en test, ou plus de 100 jetons créés pour le même ID client (les plus anciens sont annulés). La commande échoue alors (`invalid_grant`) : l'erreur est consignée dans le journal de Laravel (`storage/logs`), sans e-mail. Une panne passagère de Google (erreur 503 par exemple) est retentée, et la mise à jour du lendemain prend le relais. Tant que la mise à jour échoue, la note et les avis déjà enregistrés restent affichés, et la commande réessaie chaque matin. Les règles des Business Profile APIs limitent pourtant ce stockage à 30 jours, sous peine de désactivation du projet API : Mélanie a choisi de garder les avis au-delà.
 
 ## Espace de gestion
 
-L'espace de gestion, à l'adresse `/admin` (`https://www.melanie-photographie.fr/admin`), a trois rubriques : les bons cadeaux, les avis Google et les photos. Sur mobile, elles sont dans le menu (bouton en haut à droite).
+L'espace de gestion, à l'adresse `/admin` (`https://www.melanie-photographie.fr/admin`), a deux rubriques : les bons cadeaux et les photos. Sur mobile, elles sont dans le menu (bouton en haut à droite).
 
 **Mise en place** : dans Forge (Environment), renseignez `ADMIN_EMAIL` (votre adresse e-mail) et `ADMIN_MOT_DE_PASSE` (un mot de passe long, propre à ce site), puis redéployez : la migration crée la table des bons. Tant que l'une des deux valeurs est vide, `/admin` répond 404. Pour ne pas laisser le mot de passe lisible dans le `.env`, `ADMIN_MOT_DE_PASSE` accepte aussi son empreinte bcrypt, à écrire entre apostrophes (`'$2y$12$…'`) et à générer par exemple avec `php -r "echo password_hash('le mot de passe', PASSWORD_BCRYPT), PHP_EOL;"`. Changer l'adresse ou le mot de passe déconnecte les sessions ouvertes.
 
@@ -105,8 +105,6 @@ L'espace de gestion, à l'adresse `/admin` (`https://www.melanie-photographie.fr
 - la liste retrouve un bon par nom ou par numéro ; chaque bon peut être retéléchargé, modifié, marqué comme utilisé (le jour de la séance) ou supprimé.
 
 La validité proposée (6 mois) vient de `resources/js/data/conditions.js` ; le nom, l'accroche et le contenu de la séance, de `resources/js/data/seances.js`. Les bons sont effacés automatiquement trois ans après la fin de leur validité ou leur utilisation (`php artisan model:prune`, lancé chaque jour par le « Laravel Scheduler »).
-
-**Avis Google** : la page liste tous les avis de votre fiche, les plus récents d'abord ; une note laissée sans commentaire porte la mention « Sans commentaire », ici comme sur l'accueil. L'interrupteur « Afficher sur le site » de chaque avis l'ajoute à la page d'accueil ou l'en retire, aussitôt. Un nouvel avis arrive masqué : la mise à jour de chaque matin l'ajoute à la liste, et il n'apparaît sur l'accueil que si vous l'affichez. Vos choix sont gardés d'un jour à l'autre.
 
 **Photos** : la page présente les deux photos du site (votre portrait, photo du bon cadeau), puis les photos de chaque séance, dans l'ordre du site : la 1re est la photo principale (haut de la page de la séance, accueil, couverture du portfolio, tarifs), les 8 suivantes forment la galerie de la page (les deux premières apparaissent aussi dans l'aperçu du portfolio de l'accueil), les autres, autant que vous voulez, ne sont que dans le portfolio (un bouton sous la galerie y invite) ; toutes sont dans le portfolio.
 
@@ -134,7 +132,6 @@ Les autres images du site (logos, décors) sont aussi en WebP. Pour en ajouter u
 | Anti-spam du formulaire (hCaptcha) | `.env` (`HCAPTCHA_SITE_KEY`, `HCAPTCHA_SECRET`) |
 | Fiche Google (Place ID) | `config/site.php` |
 | Avis Google (Business Profile API) | `.env` (`GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET`), puis `php artisan google:connect` |
-| Avis affichés sur l'accueil | espace de gestion, page « Avis Google » (`/admin/avis`) |
 | Accès à l'espace de gestion (`/admin`) | `.env` (`ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE`) |
 | Textes des pages | `resources/js/pages/*.vue` |
 | Pages du sitemap | `config/seo.php` |
@@ -153,7 +150,7 @@ Les autres images du site (logos, décors) sont aussi en WebP. Pour en ajouter u
 ## Structure
 
 - `routes/web.php` : pages du site (silo `/photographe-{séance}-dijon`, `/portfolio/{catégorie}`…)
-- `app/Http/Controllers` : pages, portfolio, contact, photos ; `Admin/` : connexion, bons cadeaux, avis Google et photos · `app/Console/Commands` : commandes `seo:generer` et `app:sync-google-reviews`
+- `app/Http/Controllers` : pages, portfolio, contact, photos ; `Admin/` : connexion, bons cadeaux et photos · `app/Console/Commands` : commandes `seo:generer` et `app:sync-google-reviews`
 - `app/Support/FicheGoogle.php` : lecture de la fiche Google (Business Profile API) · `app/Support/Photos.php` : photos (variantes WebP, ordre, ajout et suppression) · `app/Models` : note et avis Google, bons cadeaux, photos
 - `resources/js/pages/Admin/` et `resources/js/layouts/AdminLayout.vue` : espace de gestion · `resources/js/admin/bonCadeau.js` : image à imprimer des bons cadeaux · `resources/js/admin/photos.js` : préparation des photos avant l'envoi
 - `resources/js/pages/` : pages Inertia · `resources/js/components/` : composants (DA) · `resources/js/layouts/` : en-tête et pied de page

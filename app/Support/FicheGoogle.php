@@ -24,6 +24,9 @@ class FicheGoogle
 {
     private const ETOILES = ['ONE' => 1, 'TWO' => 2, 'THREE' => 3, 'FOUR' => 4, 'FIVE' => 5];
 
+    /** @var array{0: string, 1: string} */
+    private array $acces;
+
     private const PORTEE = 'https://www.googleapis.com/auth/business.manage';
 
     public static function actif(): bool
@@ -71,9 +74,7 @@ class FicheGoogle
      */
     public function lire(): array
     {
-        $connexion = ConnexionGoogle::actuelle();
-        $jeton = $this->jeton($connexion?->jeton_actualisation ?? config('services.google_business.refresh_token'));
-        $fiche = $connexion?->fiche ?? $this->trouverFiche($jeton)['fiche'];
+        [$jeton, $fiche] = $this->acces();
         $avis = [];
         $page = null;
 
@@ -93,7 +94,37 @@ class FicheGoogle
             'note' => $reponse->json('averageRating'),
             'nombre' => (int) $reponse->json('totalReviewCount', 0),
             'avis' => $avis,
+            // Champs de la dernière réponse, pour comprendre une liste vide.
+            'champs' => array_keys($reponse->json() ?? []),
         ];
+    }
+
+    /**
+     * Note globale et nombre d'avis, en une requête d'un seul avis.
+     *
+     * @return array{note: ?float, nombre: int}
+     */
+    public function resume(): array
+    {
+        [$jeton, $fiche] = $this->acces();
+        $reponse = $this->client($jeton)
+            ->get("https://mybusiness.googleapis.com/v4/{$fiche}/reviews", ['pageSize' => 1])
+            ->throw();
+
+        return ['note' => $reponse->json('averageRating'), 'nombre' => (int) $reponse->json('totalReviewCount', 0)];
+    }
+
+    /** @return array{0: string, 1: string} jeton d'accès et chemin de la fiche */
+    private function acces(): array
+    {
+        if (isset($this->acces)) {
+            return $this->acces;
+        }
+
+        $connexion = ConnexionGoogle::actuelle();
+        $jeton = $this->jeton($connexion?->jeton_actualisation ?? config('services.google_business.refresh_token'));
+
+        return $this->acces = [$jeton, $connexion?->fiche ?? $this->trouverFiche($jeton)['fiche']];
     }
 
     /** Jeton d'accès d'une heure, obtenu avec le jeton d'actualisation. */

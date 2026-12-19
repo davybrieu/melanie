@@ -11,7 +11,6 @@ const page = usePage();
 // Adresses exclues de Ziggy (config/ziggy.php), comme toutes celles de l'espace de gestion.
 const rubriques = [
     { libelle: 'Bons cadeaux', href: '/admin/bons-cadeaux' },
-    { libelle: 'Avis Google', href: '/admin/avis' },
     { libelle: 'Photos', href: '/admin/photos' },
 ];
 

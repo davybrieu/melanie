@@ -100,7 +100,7 @@ class PageController extends Controller
     }
 
     /**
-     * Note de la fiche Google et avis choisis dans l'espace de gestion, dans l'ordre du site
+     * Note de la fiche Google et tous ses avis, dans l'ordre du site
      * (AvisGoogle::ordreDuSite) ; null tant que la fiche n'a pas de note.
      *
      * @return array{note: float, noteTexte: string, nombre: int, avis: list<array{auteur: string, note: int, texte: string, date: string}>}|null
@@ -117,7 +117,7 @@ class PageController extends Controller
             'note' => $note->note,
             'noteTexte' => number_format($note->note, 1, ',', ''),
             'nombre' => $note->nombre_avis,
-            'avis' => AvisGoogle::affiches()->ordreDuSite()->get()
+            'avis' => AvisGoogle::ordreDuSite()->get()
                 ->map(fn (AvisGoogle $avis) => [
                     'auteur' => $avis->auteur,
                     'note' => $avis->note,
