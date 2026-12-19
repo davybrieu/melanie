@@ -6,7 +6,7 @@ import PageLegale from '../../components/PageLegale.vue';
 defineProps({
     // Adresse e-mail publique, transmise à cette seule page (voir PageController).
     email: { type: String, required: true },
-    // Des avis Google sont affichés sur la page d'accueil (commande avis:actualiser).
+    // Des avis Google sont affichés sur la page d'accueil (commande app:sync-google-reviews).
     avisGoogle: { type: Boolean, default: false },
 });
 

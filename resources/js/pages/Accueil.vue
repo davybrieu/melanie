@@ -19,7 +19,7 @@ import { entrepriseJsonLd, siteWebJsonLd } from '../data/seo';
 
 const props = defineProps({
     photos: { type: Object, required: true },
-    // Note et avis de la fiche Google (commande avis:actualiser) ; null tant qu'il n'y en a pas.
+    // Note et avis de la fiche Google (commande app:sync-google-reviews) ; null tant qu'il n'y en a pas.
     avis: { type: Object, default: null },
 });
 

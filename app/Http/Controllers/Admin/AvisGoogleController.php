@@ -12,7 +12,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Avis Google : liste des avis avec un texte (commande avis:actualiser) et choix de ceux qui
+ * Avis Google : liste des avis avec un texte (commande app:sync-google-reviews) et choix de ceux qui
  * sont affichés sur la page d'accueil.
  */
 class AvisGoogleController extends Controller

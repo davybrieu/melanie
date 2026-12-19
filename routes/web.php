@@ -49,7 +49,7 @@ Route::get('/mentions-legales', [PageController::class, 'mentionsLegales'])->nam
 Route::get('/confidentialite', [PageController::class, 'confidentialite'])->name('confidentialite');
 Route::get('/cgv', [PageController::class, 'cgv'])->name('cgv');
 
-// Retour de Google après le lien de php artisan avis:connecter (accès aux avis de la fiche).
+// Retour de Google après le lien de php artisan google:connect (accès aux avis de la fiche).
 Route::get('/google/oauth/callback', RetourGoogleController::class)->name('google.retour');
 
 // Variantes WebP des photos (générées à la première demande)

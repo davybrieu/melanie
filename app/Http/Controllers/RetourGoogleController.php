@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Throwable;
 
 /**
- * Retour de Google après le lien de la commande avis:connecter : enregistre l'accès à la fiche.
+ * Retour de Google après le lien de la commande google:connect : enregistre l'accès à la fiche.
  */
 class RetourGoogleController extends Controller
 {
@@ -21,14 +21,14 @@ class RetourGoogleController extends Controller
         abort_unless(is_string($request->query('state')) && Cache::pull('connexion-google:'.$request->query('state')), 403);
 
         if (! is_string($request->query('code'))) {
-            return $this->page('Google n’a pas donné l’accès : relancez php artisan avis:connecter.', 400);
+            return $this->page('Google n’a pas donné l’accès : relancez php artisan google:connect.', 400);
         }
 
         try {
             $jetons = $ficheGoogle->echangerCode($request->query('code'));
 
             if (blank($jetons['refresh_token'] ?? null)) {
-                return $this->page('Google n’a pas fourni de jeton d’actualisation : relancez php artisan avis:connecter.', 400);
+                return $this->page('Google n’a pas fourni de jeton d’actualisation : relancez php artisan google:connect.', 400);
             }
 
             $fiche = $ficheGoogle->trouverFiche($jetons['access_token']);
@@ -41,7 +41,7 @@ class RetourGoogleController extends Controller
         ConnexionGoogle::query()->delete();
         ConnexionGoogle::create(['jeton_actualisation' => $jetons['refresh_token'], ...$fiche]);
 
-        return $this->page("Fiche « {$fiche['nom_fiche']} » reliée. Lancez maintenant php artisan avis:actualiser.");
+        return $this->page("Fiche « {$fiche['nom_fiche']} » reliée. Lancez maintenant php artisan app:sync-google-reviews.");
     }
 
     private function page(string $message, int $statut = 200): Response

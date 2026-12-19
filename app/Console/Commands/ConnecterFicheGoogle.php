@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
  */
 class ConnecterFicheGoogle extends Command
 {
-    protected $signature = 'avis:connecter';
+    protected $signature = 'google:connect';
 
     protected $description = 'Relie le site à la fiche Google pour lire tous ses avis';
 

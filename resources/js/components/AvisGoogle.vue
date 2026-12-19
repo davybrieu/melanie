@@ -7,7 +7,7 @@ import TitreSection from './TitreSection.vue';
 import { useSite } from '../composables/useSite';
 
 defineProps({
-    // { note, noteTexte, nombre, avis: [{ auteur, note, texte, date }] } : PageController, commande avis:actualiser.
+    // { note, noteTexte, nombre, avis: [{ auteur, note, texte, date }] } : PageController, commande app:sync-google-reviews.
     // Texte vide : note sans commentaire.
     fiche: { type: Object, required: true },
 });

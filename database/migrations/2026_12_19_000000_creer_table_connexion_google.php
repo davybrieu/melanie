@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Accès à la fiche Google, enregistré par la commande avis:connecter (une seule ligne).
+ * Accès à la fiche Google, enregistré par la commande google:connect (une seule ligne).
  */
 return new class extends Migration
 {

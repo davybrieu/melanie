@@ -32,7 +32,7 @@ Lance le serveur Laravel, la file d'attente et Vite. En développement, le SSR p
 npm run build                 # bundle client (public/build) + bundle SSR (bootstrap/ssr)
 php artisan seo:generer       # sitemap.xml et robots.txt (à relancer à chaque déploiement)
 php artisan inertia:start-ssr # serveur SSR Node sur 127.0.0.1:13728, à garder actif (Supervisor, etc.)
-php artisan avis:actualiser   # note et avis de la fiche Google (planifié chaque matin)
+php artisan app:sync-google-reviews   # note et avis de la fiche Google (planifié chaque matin)
 ```
 
 Dans le `.env` de production : `APP_URL=https://www.melanie-photographie.fr` (URL canoniques et sitemap), `APP_ENV=production`, `APP_DEBUG=false`, la base de données du serveur (`DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) et l'envoi des e-mails par Resend (`MAIL_MAILER=resend`, `RESEND_API_KEY`) pour recevoir les demandes de contact : le serveur Laravel VPS bloque les ports SMTP (25, 465, 587). Ne gardez pas les valeurs de `.env.example` : avec `DB_CONNECTION=sqlite`, la base est recréée vide à chaque déploiement (photos, avis et bons cadeaux perdus), et avec `MAIL_MAILER=log`, les demandes de contact ne sont pas envoyées.
@@ -80,7 +80,7 @@ Relancez-la à chaque déploiement. Toute nouvelle page publique doit être ajou
 
 ## Avis Google
 
-L'accueil affiche la note de la fiche Google et les avis choisis dans l'espace de gestion (voir « Espace de gestion »), mis à jour chaque matin par `php artisan avis:actualiser` (Business Profile API). Mise en place, une fois pour toutes, avec le compte Google propriétaire de la fiche :
+L'accueil affiche la note de la fiche Google et les avis choisis dans l'espace de gestion (voir « Espace de gestion »), mis à jour chaque matin par `php artisan app:sync-google-reviews` (Business Profile API). Mise en place, une fois pour toutes, avec le compte Google propriétaire de la fiche :
 
 1. **Projet** : créez un projet sur [console.cloud.google.com](https://console.cloud.google.com) et notez son numéro.
 2. **Accès à l'API** : demandez-le avec le [formulaire de Google](https://support.google.com/business/contact/api_default) (« Application for Basic API Access »), avec le numéro du projet et l'adresse du site. Réponse sous 14 jours environ.
@@ -88,9 +88,9 @@ L'accueil affiche la note de la fiche Google et les avis choisis dans l'espace d
 4. **Écran de consentement OAuth** : type « External », puis publiez-le (« In production »). En test, le jeton d'actualisation expire au bout de 7 jours.
 5. **Identifiants** : créez un ID client OAuth de type « Application Web », avec l'URI de redirection autorisée `https://www.melanie-photographie.fr/google/oauth/callback`. Notez l'ID client et le code secret.
 6. **Forge** : dans Environment, renseignez `GOOGLE_BUSINESS_CLIENT_ID` et `GOOGLE_BUSINESS_CLIENT_SECRET`, activez « Laravel Scheduler » (onglet Overview du site) et redéployez.
-7. **Connexion de la fiche** : lancez `php artisan avis:connecter` (onglet Commands). Elle affiche un lien, valable 15 minutes : ouvrez-le avec le compte Google de la fiche et acceptez (à l'avertissement « Google n'a pas validé cette application », continuez). Une page confirme le nom de la fiche reliée : le jeton d'actualisation est enregistré, chiffré, dans la base (table `connexion_google`). Lancez enfin une fois `php artisan avis:actualiser`.
+7. **Connexion de la fiche** : lancez `php artisan google:connect` (onglet Commands). Elle affiche un lien, valable 15 minutes : ouvrez-le avec le compte Google de la fiche et acceptez (à l'avertissement « Google n'a pas validé cette application », continuez). Une page confirme le nom de la fiche reliée : le jeton d'actualisation est enregistré, chiffré, dans la base (table `connexion_google`). Lancez enfin une fois `php artisan app:sync-google-reviews`.
 
-Le jeton d'actualisation n'a pas de date d'expiration : utilisé chaque jour, il reste valable. Il faut relancer `php artisan avis:connecter` (étape 7) seulement si Google le révoque : accès retiré depuis le compte Google, écran de consentement repassé en test, ou plus de 100 jetons créés pour le même ID client (les plus anciens sont annulés). La commande échoue alors (`invalid_grant`) : l'erreur est consignée dans le journal de Laravel (`storage/logs`), sans e-mail, et la date de dernière mise à jour de la page Avis Google de l'espace de gestion n'avance plus. Une panne passagère de Google (erreur 503 par exemple) est retentée, et la mise à jour du lendemain prend le relais. Tant que la mise à jour échoue, la note et les avis déjà enregistrés restent affichés, et la commande réessaie chaque matin. Les règles des Business Profile APIs limitent pourtant ce stockage à 30 jours, sous peine de désactivation du projet API : Mélanie a choisi de garder les avis au-delà.
+Le jeton d'actualisation n'a pas de date d'expiration : utilisé chaque jour, il reste valable. Il faut relancer `php artisan google:connect` (étape 7) seulement si Google le révoque : accès retiré depuis le compte Google, écran de consentement repassé en test, ou plus de 100 jetons créés pour le même ID client (les plus anciens sont annulés). La commande échoue alors (`invalid_grant`) : l'erreur est consignée dans le journal de Laravel (`storage/logs`), sans e-mail, et la date de dernière mise à jour de la page Avis Google de l'espace de gestion n'avance plus. Une panne passagère de Google (erreur 503 par exemple) est retentée, et la mise à jour du lendemain prend le relais. Tant que la mise à jour échoue, la note et les avis déjà enregistrés restent affichés, et la commande réessaie chaque matin. Les règles des Business Profile APIs limitent pourtant ce stockage à 30 jours, sous peine de désactivation du projet API : Mélanie a choisi de garder les avis au-delà.
 
 ## Espace de gestion
 
@@ -133,7 +133,7 @@ Les autres images du site (logos, décors) sont aussi en WebP. Pour en ajouter u
 | Téléphone | `.env` (`SITE_TELEPHONE`) et `config/site.php` |
 | Anti-spam du formulaire (hCaptcha) | `.env` (`HCAPTCHA_SITE_KEY`, `HCAPTCHA_SECRET`) |
 | Fiche Google (Place ID) | `config/site.php` |
-| Avis Google (Business Profile API) | `.env` (`GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET`), puis `php artisan avis:connecter` |
+| Avis Google (Business Profile API) | `.env` (`GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET`), puis `php artisan google:connect` |
 | Avis affichés sur l'accueil | espace de gestion, page « Avis Google » (`/admin/avis`) |
 | Accès à l'espace de gestion (`/admin`) | `.env` (`ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE`) |
 | Textes des pages | `resources/js/pages/*.vue` |
@@ -153,7 +153,7 @@ Les autres images du site (logos, décors) sont aussi en WebP. Pour en ajouter u
 ## Structure
 
 - `routes/web.php` : pages du site (silo `/photographe-{séance}-dijon`, `/portfolio/{catégorie}`…)
-- `app/Http/Controllers` : pages, portfolio, contact, photos ; `Admin/` : connexion, bons cadeaux, avis Google et photos · `app/Console/Commands` : commandes `seo:generer` et `avis:actualiser`
+- `app/Http/Controllers` : pages, portfolio, contact, photos ; `Admin/` : connexion, bons cadeaux, avis Google et photos · `app/Console/Commands` : commandes `seo:generer` et `app:sync-google-reviews`
 - `app/Support/FicheGoogle.php` : lecture de la fiche Google (Business Profile API) · `app/Support/Photos.php` : photos (variantes WebP, ordre, ajout et suppression) · `app/Models` : note et avis Google, bons cadeaux, photos
 - `resources/js/pages/Admin/` et `resources/js/layouts/AdminLayout.vue` : espace de gestion · `resources/js/admin/bonCadeau.js` : image à imprimer des bons cadeaux · `resources/js/admin/photos.js` : préparation des photos avant l'envoi
 - `resources/js/pages/` : pages Inertia · `resources/js/components/` : composants (DA) · `resources/js/layouts/` : en-tête et pied de page

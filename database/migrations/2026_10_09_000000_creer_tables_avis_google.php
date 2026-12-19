@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Avis de la fiche Google, actualisés chaque jour par la commande avis:actualiser.
+ * Avis de la fiche Google, actualisés chaque jour par la commande app:sync-google-reviews.
  */
 return new class extends Migration
 {

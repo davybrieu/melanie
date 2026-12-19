@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Un avis de la fiche Google, actualisé chaque jour par la commande avis:actualiser ; son texte
+ * Un avis de la fiche Google, actualisé chaque jour par la commande app:sync-google-reviews ; son texte
  * est vide pour une note sans commentaire. Il n'est affiché sur le site que si `affiche` est vrai
  * (choix de l'espace de gestion). De l'auteur, seuls le prénom et l'initiale du nom sont gardés.
  */

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Accès à la fiche Google (une seule ligne) : jeton d'actualisation chiffré et chemin de la fiche
- * (accounts/…/locations/…), enregistrés par la commande avis:connecter.
+ * (accounts/…/locations/…), enregistrés par la commande google:connect.
  */
 class ConnexionGoogle extends Model
 {

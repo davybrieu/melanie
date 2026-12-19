@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Note globale et nombre d'avis de la fiche Google (une seule ligne), actualisés chaque jour
- * par la commande avis:actualiser.
+ * par la commande app:sync-google-reviews.
  */
 class NoteGoogle extends Model
 {

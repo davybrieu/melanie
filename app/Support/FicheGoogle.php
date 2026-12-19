@@ -17,7 +17,7 @@ use Throwable;
  *
  * L'accès passe par OAuth, avec le compte propriétaire de la fiche : identifiant et secret du
  * client OAuth dans le .env, jeton d'actualisation et chemin de la fiche dans la base, enregistrés
- * par la commande avis:connecter (portée business.manage). La fiche y est retrouvée parmi celles
+ * par la commande google:connect (portée business.manage). La fiche y est retrouvée parmi celles
  * du compte par son Place ID (config/site.php).
  */
 class FicheGoogle

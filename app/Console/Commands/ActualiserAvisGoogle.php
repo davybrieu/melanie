@@ -22,14 +22,15 @@ use Throwable;
  */
 class ActualiserAvisGoogle extends Command
 {
-    protected $signature = 'avis:actualiser';
+    // --force : accepté comme sur les autres sites ; la liste complète est relue à chaque fois.
+    protected $signature = 'app:sync-google-reviews {--force}';
 
     protected $description = 'Actualise la note et les avis de la fiche Google';
 
     public function handle(FicheGoogle $ficheGoogle): int
     {
         if (! FicheGoogle::actif()) {
-            $this->warn('Accès à la fiche Google non configuré (GOOGLE_BUSINESS_* dans le .env, puis php artisan avis:connecter) : rien à actualiser.');
+            $this->warn('Accès à la fiche Google non configuré (GOOGLE_BUSINESS_* dans le .env, puis php artisan google:connect) : rien à actualiser.');
 
             return self::SUCCESS;
         }
